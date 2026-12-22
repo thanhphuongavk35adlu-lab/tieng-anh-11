@@ -135,6 +135,7 @@
   const L = ["A", "B", "C", "D"];
   const QBY = {}; SEC.forEach((s, si) => s.questions.forEach(q => { q.si = si; QBY[q.id] = q; }));
   const TOTAL = Object.keys(QBY).length;
+  const FIRST_PASS = { "audio_part1.mp3": 107, "audio_part2.mp3": 112 }; // end of the first listening (seconds)
   let st = null, tickInt = null, audio = null, submitting = false, lastW = 0, guarded = false, unloading = false;
 
   const load = () => { try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } };
@@ -211,12 +212,18 @@
     const left = C.totalMinutes * 60 - (now() - st.started) / 1000;
     $("pTime").textContent = "⏱ " + fmt(left); $("pTime").classList.toggle("low", left < 300);
     if (left <= 0) { submit(true, "Time is up"); return; }
+    updListenNext();
     const cur = st.steps[st.idx];
     if (cur && cur.t === "listen" && (now() - st.stepStart) / 1000 >= (SEC[cur.si].audioSec || 0) + 2) {
       const bn = $("bNext"); if (bn && bn.disabled) { bn.disabled = false; const lab = $("aLab"); if (lab) lab.textContent = "The recording has ended"; }
     }
   }
   function next() { stopAudio(); st.idx++; st.stepStart = now(); save(); render(); }
+  function updListenNext() {
+    const s = st.steps[st.idx]; if (!s || s.t !== "listen") return;
+    const sec = SEC[s.si], heardOnce = (now() - st.stepStart) / 1000 >= (sec.firstPassSec || FIRST_PASS[sec.audio] || sec.audioSec || 0);
+    const bn = $("bNext"); if (bn && heardOnce && sec.questions.every(q => answered(q.id))) bn.disabled = false;
+  }
 
   // ---------- render ----------
   function optHTML(q) {
@@ -261,8 +268,8 @@
         else h += `${q.stem}${optHTML(q)}`;
         h += `</div>`;
       });
-      h += `<p></p><button class="btn" id="bNext" disabled>Next →</button><p class="note">The Next button opens when the recording ends.</p>`;
-      stage.innerHTML = h; playAudio(sec);
+      h += `<p></p><button class="btn" id="bNext" disabled>Next →</button><p class="note">The Next button opens after you have listened at least once and answered all 5 questions, or when the recording ends.</p>`;
+      stage.innerHTML = h; playAudio(sec); updListenNext();
     } else if (s.t === "pre") {
       $("pPos").textContent = "Reading";
       stage.innerHTML = `${tools}<div class="kind">${sec.title}</div><div class="instr">${sec.instr}</div>
@@ -289,9 +296,10 @@
     st.ans[op.dataset.q] = +op.dataset.o; save();
     op.parentNode.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === op));
     const s = st.steps[st.idx], bn = $("bNext"); if (bn && s.t === "q") bn.disabled = false;
+    updListenNext();
     $("progI").style.width = (countAnswered() / TOTAL * 100) + "%";
   });
-  $("stage").addEventListener("input", e => { const g = e.target.closest(".gap"); if (g) { st.ans[g.dataset.q] = g.value; save(); $("progI").style.width = (countAnswered() / TOTAL * 100) + "%"; } });
+  $("stage").addEventListener("input", e => { const g = e.target.closest(".gap"); if (g) { st.ans[g.dataset.q] = g.value; save(); updListenNext(); $("progI").style.width = (countAnswered() / TOTAL * 100) + "%"; } });
   document.addEventListener("click", e => { const f = e.target.closest("[data-fs]"); if (f) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs")) || 17; document.documentElement.style.setProperty("--fs", Math.min(24, Math.max(14, cur + +f.dataset.fs)) + "px"); } });
   $("bClosePass").onclick = () => { $("ovPass").style.display = "none"; };
   $("bSubmitTop").onclick = () => { const n = countAnswered(); $("cMsg").innerHTML = n < TOTAL ? `You have answered <b>${n}/${TOTAL}</b> questions. Unanswered questions get no points.` : "You have answered all the questions."; $("ovConfirm").style.display = "flex"; };
