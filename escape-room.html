@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
+<title>English 11 – Escape Room</title>
+<style>
+  :root { --bg:#14213d; --bg2:#1d2d50; --card:#fff; --ink:#1f2a44; --muted:#6b7280; --gold:#fca311; --line:#e5e1d8; --ok:#15803d; --bad:#b91c1c; --sel:#eef2fb; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; background:radial-gradient(circle at 50% 0%, #26407a 0%, var(--bg) 60%); color:#fff; font:16px/1.55 Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  .page { max-width:700px; margin:0 auto; padding:16px 14px 40px; }
+  .card { background:var(--card); color:var(--ink); border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  h1 { font-size:24px; margin:4px 0; } h2 { font-size:19px; margin:0 0 6px; }
+  .tag { display:inline-block; background:var(--gold); color:#14213d; font-weight:800; font-size:12px; letter-spacing:.08em; padding:3px 10px; border-radius:99px; }
+  .hero { text-align:center; padding:22px 10px 8px; }
+  .hero .icon { font-size:56px; }
+  .sub { color:var(--muted); font-size:14px; }
+  label.f { display:block; font-weight:600; margin:14px 0 6px; }
+  input.in { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px; font-size:16px; }
+  .rules { background:#fff8ea; border:1px solid #f3e2b8; border-radius:14px; padding:12px 16px; margin:18px 0 14px; font-size:15px; }
+  .rules ul { margin:6px 0 0; padding-left:20px; } .rules li { margin:3px 0; }
+  .btn { display:block; width:100%; border:0; border-radius:14px; padding:14px; font-weight:800; font-size:16px; cursor:pointer; background:var(--bg); color:#fff; }
+  .btn.gold { background:var(--gold); color:#14213d; }
+  .btn.light { background:#f1ece3; color:var(--ink); }
+  .btn.sm { display:inline-block; width:auto; padding:8px 14px; font-size:14px; border-radius:10px; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .bar { position:sticky; top:0; z-index:10; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:10px 14px; margin:0 -14px; background:rgba(20,33,61,.94); backdrop-filter:blur(6px); }
+  .pill { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:99px; padding:6px 12px; font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; }
+  .sp { flex:1; }
+  .map { display:flex; gap:6px; margin:4px 0 12px; }
+  .map div { flex:1; text-align:center; padding:8px 2px; border-radius:10px; background:rgba(255,255,255,.08); font-size:12px; font-weight:700; }
+  .map div.open { background:var(--gold); color:#14213d; }
+  .map div.cur { outline:2px solid var(--gold); }
+  .letters { display:flex; gap:8px; justify-content:center; margin:8px 0 14px; }
+  .tile { width:46px; height:54px; border-radius:10px; background:rgba(255,255,255,.1); border:2px dashed rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font:800 26px/1 ui-monospace, Consolas, monospace; color:#fff; }
+  .tile.got { background:var(--gold); color:#14213d; border:0; }
+  .story { background:#eef2fb; border-left:4px solid var(--bg); border-radius:10px; padding:10px 12px; margin:6px 0 14px; font-style:italic; }
+  .instr { font-weight:700; margin:4px 0 10px; }
+  .q { border-top:1px dashed var(--line); padding:12px 0 4px; }
+  .q:first-of-type { border-top:0; }
+  .q.wrong { background:#fef2f2; border-radius:10px; padding:10px; margin:6px -10px; border-top:0; }
+  .qn { font-weight:800; color:#26407a; }
+  .lines div { margin:2px 0; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:7px; }
+  @media (max-width:560px) { .opts { grid-template-columns:1fr; } }
+  .opt { display:flex; gap:9px; align-items:flex-start; padding:9px 12px; border:1.5px solid var(--line); border-radius:12px; cursor:pointer; background:#fff; }
+  .opt .lt { flex:none; width:24px; height:24px; border-radius:50%; border:1.5px solid #cfc6b8; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; }
+  .opt.sel { border-color:#26407a; background:var(--sel); } .opt.sel .lt { background:#26407a; border-color:#26407a; color:#fff; }
+  .passage { background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-align:justify; margin-bottom:12px; }
+  .passage p { margin:0 0 8px; } .passage .pt { text-align:center; font-weight:800; }
+  .player { display:flex; align-items:center; gap:10px; background:#fff8ea; border:1px solid #f3e2b8; border-radius:12px; padding:10px 12px; margin-bottom:12px; flex-wrap:wrap; }
+  .pbar { flex:1; min-width:120px; height:8px; background:#fff; border-radius:99px; overflow:hidden; } .pbar i { display:block; height:100%; width:0; background:#26407a; }
+  .msg { min-height:24px; font-weight:700; text-align:center; margin:10px 0; }
+  .msg.bad { color:var(--bad); } .msg.ok { color:var(--ok); }
+  .row { display:flex; gap:8px; } .row .btn { flex:1; }
+  .unlock { text-align:center; padding:26px 10px; }
+  .unlock .big { font-size:64px; animation:pop .5s ease; }
+  .unlock .letter { display:inline-flex; width:90px; height:100px; border-radius:16px; background:var(--gold); color:#14213d; font:800 60px/1 ui-monospace, Consolas, monospace; align-items:center; justify-content:center; margin:10px 0; animation:pop .6s ease; }
+  @keyframes pop { 0% { transform:scale(.3); opacity:0 } 70% { transform:scale(1.15) } 100% { transform:scale(1); opacity:1 } }
+  .shake { animation:shake .4s; } @keyframes shake { 25% { transform:translateX(-8px) } 50% { transform:translateX(8px) } 75% { transform:translateX(-4px) } }
+  .stars { font-size:44px; letter-spacing:6px; color:var(--gold); text-align:center; }
+  table.rs { width:100%; border-collapse:collapse; margin:10px 0; } table.rs td { padding:7px 4px; border-bottom:1px solid var(--line); } table.rs td:last-child { text-align:right; font-weight:800; }
+  input.code { width:100%; text-align:center; font:800 32px/1 ui-monospace, Consolas, monospace; letter-spacing:.3em; text-transform:uppercase; padding:12px; border:2px solid var(--line); border-radius:14px; }
+  .hide { display:none !important; }
+  .foot { text-align:center; color:rgba(255,255,255,.6); font-size:13px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="page" id="app"></div>
+<p class="foot">© English Department</p>
+
+<script>
+(function () {
+  "use strict";
+  const LS = "e11_escape_v1", PENALTY = 30, MAX_PLAYS = 3;
+  const ROOMS = [
+    { name: "The Time Lab", icon: "⏳", letter: "E",
+      story: "You wake up locked in a strange laboratory. A time machine controls the door, but all its tenses and modal verbs are broken. Fix them to escape!",
+      instr: "Choose the correct answer to each question.",
+      qs: [
+        { s: "She said she met you once at the Hilton last year. ________ since then?", o: ["Have you met her", "Did you meet her", "Were you met her", "Had you met her"], a: 0 },
+        { s: "The situation ________ unchanged in the past 20 years.", o: ["remains", "remained", "has remained", "has been remaining"], a: 2 },
+        { s: "Please don’t talk. I ________.", o: ["think", "am thinking", "have thought", "thought"], a: 1 },
+        { s: "I think you ________ let your daughter know about your financial problems. She is mature enough to understand.", o: ["have to", "must", "ought to", "needn’t"], a: 2 },
+        { s: "You ________ respect your family values.", o: ["must", "mustn’t", "don’t have to", "need"], a: 0 },
+        { s: "Carbon dioxide is one of ________ main greenhouse gases that cause global warming.", o: ["a", "an", "the", "no article"], a: 2 },
+      ] },
+    { name: "The Word Workshop", icon: "🔧", letter: "N",
+      story: "The next door opens into a workshop full of broken word machines. Each machine needs the right word form or verb pattern to start working.",
+      instr: "Choose the correct answer to each question.",
+      qs: [
+        { s: "I don’t like ________ tasks like washing and ironing.", o: ["repeatedly", "repeated", "repetitive", "replaceable"], a: 2 },
+        { s: "Do you feel ________ before exams?", o: ["nervous", "nervously", "nervousness", "nervousity"], a: 0 },
+        { s: "John had agreed ________ me in his office.", o: ["to meet", "meeting", "to be met", "being met"], a: 0 },
+        { s: "We’re going out for dinner. Would you like ________ us?", o: ["joining", "to join", "join", "joins"], a: 1 },
+        { s: "She thanked me for ________ her a lot when she was in trouble.", o: ["helped", "helping", "to help", "help"], a: 1 },
+        { s: "________ more than a million times on YouTube, my latest song is doing amazingly well.", o: ["Having played", "Playing", "Played", "To be played"], a: 2 },
+      ] },
+    { name: "The Radio Room", icon: "📻", letter: "G", audio: "escape_radio.mp3",
+      story: "An old radio is the only way out. Listen to the conversation between Lisa and Minh to find the secret frequency.",
+      instr: "Listen to the conversation. You can play it up to 3 times.",
+      qs: [
+        { s: "Minh’s great-grandfather celebrated his birthday last Saturday.", o: ["True", "False"], a: 1, tf: true },
+        { s: "He exercises in the park every morning.", o: ["True", "False"], a: 0, tf: true },
+        { s: "He often eats red meat.", o: ["True", "False"], a: 1, tf: true },
+        { s: "What does he do every afternoon?", o: ["He looks after his garden.", "He watches TV.", "He goes to work.", "He cooks dinner."], a: 0 },
+        { s: "What does Minh suggest for Lisa’s grandma?", o: ["Joining a tai chi group", "Eating more fish", "Watching less TV", "Visiting a doctor"], a: 0 },
+      ] },
+    { name: "The Puzzle Room", icon: "🧩", letter: "R",
+      story: "The walls are covered with mixed-up sentences. Put them in the right order and the hidden door will slide open.",
+      instr: "Choose the correct arrangement of the sentences.",
+      qs: [
+        { lines: ["<b>a. Mum:</b> OK, but please put your phone away during meals so we can talk as a family.", "<b>b. Mum:</b> Lan, you’ve been on your phone for three hours. Can you help me cook dinner?", "<b>c. Lan:</b> Sorry, Mum. I was chatting with my friends about our group project."], o: ["b – c – a", "a – c – b", "c – b – a", "b – a – c"], a: 0 },
+        { lines: ["<b>a.</b> Besides, regular physical activity can improve fitness, strengthen the heart and reduce the risk of illnesses.", "<b>b.</b> Getting enough sleep is equally important because it allows the body to recover and helps the brain work well.", "<b>c.</b> There are several simple habits that can help people stay healthy as they grow older.", "<b>d.</b> By combining these healthy habits, people can live longer and enjoy a better quality of life.", "<b>e.</b> First, eating a balanced diet gives the body the nutrients it needs to stay strong and fight diseases."], o: ["c – e – a – b – d", "e – c – a – b – d", "c – a – e – b – d", "c – e – b – a – d"], a: 0 },
+        { lines: ["<b>a.</b> Every year, millions of tons of plastic end up in rivers and oceans.", "<b>b.</b> To reduce plastic waste, we should bring reusable bags and bottles when we go shopping.", "<b>c.</b> If everyone makes these small changes, our oceans will become much cleaner.", "<b>d.</b> Plastic waste is a serious environmental problem in many countries.", "<b>e.</b> This harms sea animals, which often mistake plastic bags for food."], o: ["d – a – e – b – c", "d – e – a – b – c", "a – d – e – b – c", "d – a – b – e – c"], a: 0 },
+      ] },
+    { name: "The Library", icon: "📚", letter: "E",
+      story: "The last room is a quiet library. A book on the desk is missing four words. Complete it to reveal the final letter.",
+      instr: "Read the passage and choose the best option for each numbered blank.",
+      passageTitle: "BRIDGING THE GENERATION GAP",
+      passage: [
+        "In many families today, the generation gap remains a challenge that affects relationships between parents and teenagers. One common reason is that the two sides often have different views on what is <b>(1)</b> ______ best option for a young person’s lifestyle. Parents, who <b>(2)</b> ______ the world change rapidly, tend to value discipline and responsibility. Meanwhile, teenagers prefer freedom and the chance to explore new experiences.",
+        "By <b>(3)</b> ______ openly with each other, family members can reduce unnecessary conflicts. Parents should try to guide their children with patience rather than strict control. At the same time, teenagers need to be responsible when making decisions. If both generations show respect and empathy, they will create a more <b>(4)</b> ______ home environment where everyone feels understood and supported."],
+      qs: [
+        { s: "Blank (1)", o: ["this", "each", "the", "that"], a: 2, compact: true },
+        { s: "Blank (2)", o: ["have seen", "has seen", "have been seen", "sees"], a: 0, compact: true },
+        { s: "Blank (3)", o: ["communicate", "communicating", "communicated", "communication"], a: 1, compact: true },
+        { s: "Blank (4)", o: ["harmony", "harmonizing", "harmonize", "harmonious"], a: 3, compact: true },
+      ] },
+  ];
+  const CODE = "GREEN";
+  const L = ["A", "B", "C", "D"];
+  const $ = id => document.getElementById(id);
+  const app = $("app");
+  const now = () => Date.now();
+  const fmt = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let st = load(), tickInt = null, audio = null;
+  function load() { try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
+  function best() { try { return JSON.parse(localStorage.getItem(LS + "_best")); } catch (e) { return null; } }
+
+  function newGame(name) {
+    const ord = ROOMS.map(r => r.qs.map(q => q.tf ? q.o.map((_, i) => i) : shuf(q.o.map((_, i) => i))));
+    st = { name, started: now(), room: 0, phase: "room", ans: {}, ord, wrongs: 0, penalty: 0, hintUsed: false, hintShown: [], plays: 0, got: [], done: false };
+    save();
+  }
+  const elapsed = () => ((st.finished || now()) - st.started) / 1000 + st.penalty;
+
+  // ---------- screens ----------
+  function startScreen() {
+    const b = best();
+    app.innerHTML = `<div class="hero"><div class="icon">🔐</div><span class="tag">ESCAPE ROOM</span><h1>Escape the English Lab</h1>
+      <div style="opacity:.8">Global Success 11 · 5 rooms · 24 questions</div></div>
+      <div class="card">
+        <label class="f" for="iName">Your name</label><input class="in" id="iName" placeholder="e.g. Nguyễn Văn An" autocomplete="off">
+        <div class="rules"><b>Cách chơi – em đọc kỹ nhé</b><ul>
+          <li>Em bị nhốt trong <b>5 căn phòng</b>. Mỗi phòng là một dạng bài: ngữ pháp, từ loại, nghe, sắp xếp câu, đọc điền.</li>
+          <li>Làm <b>đúng hết</b> các câu trong phòng thì cửa mở và em nhận được <b>1 chữ cái</b>.</li>
+          <li>Bấm <b>Unlock</b> mà còn câu sai thì cửa không mở, em bị <b>cộng thêm 30 giây</b>. Máy chỉ báo số câu sai, không báo câu nào, em phải tự tìm lại.</li>
+          <li>Cả trò chơi em có <b>1 quyền gợi ý 💡</b>: chỉ ra những câu đang sai trong phòng hiện tại.</li>
+          <li>Phòng nghe: em được bấm nghe tối đa <b>3 lần</b>.</li>
+          <li>Qua đủ 5 phòng, em sắp xếp 5 chữ cái thành <b>mật mã</b> (một từ tiếng Anh) để mở cửa thoát ra.</li>
+          <li>Thoát càng nhanh, càng ít lần sai thì càng nhiều sao ⭐. Chụp màn hình kết quả gửi cô nhé!</li>
+        </ul></div>
+        ${b ? `<p class="sub" style="text-align:center">🏆 Best time on this device: <b>${fmt(b.time)}</b> (${b.name})</p>` : ""}
+        <button class="btn gold" id="bGo">Enter the lab 🔓</button>
+      </div>`;
+    $("bGo").onclick = () => { const n = $("iName").value.trim(); if (!n) { $("iName").focus(); return; } newGame(n); play(); };
+  }
+
+  function header() {
+    return `<div class="bar"><span class="pill">🕵️ ${st.name}</span><span class="sp"></span><span class="pill" id="pHint">${st.hintUsed ? "💡 used" : "💡 1 hint"}</span><span class="pill" id="pTime">⏱ ${fmt(elapsed())}</span></div>
+      <div class="map">${ROOMS.map((r, i) => `<div class="${i < st.room || st.phase === "exit" ? "open" : ""} ${i === st.room && st.phase !== "exit" ? "cur" : ""}">${r.icon}<br>${i + 1}</div>`).join("")}<div class="${st.phase === "exit" ? "cur" : ""}">🚪<br>Exit</div></div>
+      <div class="letters">${CODE.split("").map((_, i) => `<div class="tile ${st.got[i] ? "got" : ""}">${st.got[i] || "?"}</div>`).join("")}</div>`;
+  }
+
+  function play() {
+    clearInterval(tickInt); tickInt = setInterval(() => { const t = $("pTime"); if (t && !st.done) t.textContent = "⏱ " + fmt(elapsed()); }, 500);
+    if (st.done) return result();
+    if (st.phase === "exit") return exitRoom();
+    if (st.phase === "unlocked") return unlocked();
+    roomScreen();
+  }
+
+  function roomScreen() {
+    const ri = st.room, R = ROOMS[ri];
+    let h = header() + `<div class="card" id="roomCard"><span class="tag">ROOM ${ri + 1} OF ${ROOMS.length}</span><h2 style="margin-top:6px">${R.icon} ${R.name}</h2>
+      <div class="story">${R.story}</div><div class="instr">${R.instr}</div>`;
+    if (R.audio) h += `<div class="player"><button class="btn sm" id="bPlay" ${st.plays >= MAX_PLAYS ? "disabled" : ""}>▶ Play</button><div class="pbar"><i id="aBar"></i></div><small id="aLab">${MAX_PLAYS - st.plays} plays left</small></div>`;
+    if (R.passage) h += `<div class="passage"><p class="pt">${R.passageTitle}</p>${R.passage.map(p => `<p>${p}</p>`).join("")}</div>`;
+    R.qs.forEach((q, qi) => {
+      const id = ri + "_" + qi, ord = st.ord[ri][qi];
+      const wrongCls = st.hintShown.includes(id) ? " wrong" : "";
+      h += `<div class="q${wrongCls}" id="q_${id}"><span class="qn">${qi + 1}.</span> `;
+      if (q.lines) h += `<div class="lines">${q.lines.map(l => `<div>${l}</div>`).join("")}</div>`; else h += q.s;
+      h += `<div class="opts">` + ord.map((oi, k) => `<div class="opt${st.ans[id] === oi ? " sel" : ""}" data-id="${id}" data-o="${oi}"><span class="lt">${q.tf ? (oi ? "F" : "T") : L[k]}</span><span>${q.o[oi]}</span></div>`).join("") + `</div></div>`;
+    });
+    h += `<div class="msg" id="msg"></div><div class="row"><button class="btn light" id="bHint" ${st.hintUsed ? "disabled" : ""}>💡 Hint</button><button class="btn gold" id="bUnlock">🔓 Unlock</button></div></div>`;
+    app.innerHTML = h;
+    app.querySelectorAll(".opt").forEach(op => op.onclick = () => {
+      st.ans[op.dataset.id] = +op.dataset.o; st.hintShown = st.hintShown.filter(x => x !== op.dataset.id); save();
+      op.parentNode.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === op));
+      op.closest(".q").classList.remove("wrong");
+    });
+    $("bUnlock").onclick = tryUnlock;
+    $("bHint").onclick = useHint;
+    const bp = $("bPlay"); if (bp) bp.onclick = playAudio;
+  }
+
+  function wrongIds() { const ri = st.room; return ROOMS[ri].qs.map((q, qi) => ri + "_" + qi).filter((id, qi) => st.ans[id] !== ROOMS[ri].qs[qi].a); }
+  function tryUnlock() {
+    const R = ROOMS[st.room], wr = wrongIds(), unanswered = R.qs.filter((q, qi) => st.ans[st.room + "_" + qi] === undefined).length;
+    if (unanswered) { const m = $("msg"); m.className = "msg bad"; m.textContent = `Answer all the questions first (${unanswered} left).`; return; }
+    if (wr.length) {
+      st.wrongs++; st.penalty += PENALTY; save();
+      const m = $("msg"); m.className = "msg bad"; m.textContent = `🔒 Locked! ${wr.length} answer${wr.length > 1 ? "s are" : " is"} wrong. +${PENALTY} seconds.`;
+      const c = $("roomCard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+      $("pTime").textContent = "⏱ " + fmt(elapsed());
+      return;
+    }
+    stopAudio();
+    st.got[gotIndex(R.letter)] = R.letter; st.phase = "unlocked"; st.hintShown = []; save(); unlocked();
+  }
+  // place letters in a scrambled order so the code is a puzzle
+  function gotIndex(letter) { const order = [1, 4, 0, 2, 3]; return order[st.room]; }
+
+  function useHint() {
+    if (st.hintUsed) return;
+    const wr = wrongIds();
+    if (!wr.length) { const m = $("msg"); m.className = "msg ok"; m.textContent = "All your answers in this room are correct. Press Unlock!"; return; }
+    st.hintUsed = true; st.hintShown = wr; save(); roomScreen();
+    const m = $("msg"); m.className = "msg bad"; m.textContent = `💡 The red questions are wrong. Fix them!`;
+  }
+
+  function unlocked() {
+    const R = ROOMS[st.room];
+    app.innerHTML = header() + `<div class="card unlock"><div class="big">🔓</div><h2>${R.name} is open!</h2><p class="sub">You found a letter:</p>
+      <div class="letter">${R.letter}</div><p class="sub">${st.room < ROOMS.length - 1 ? "Keep going – the next room is waiting." : "You have all 5 letters. Now find the exit!"}</p>
+      <button class="btn gold" id="bNext">${st.room < ROOMS.length - 1 ? "Go to the next room →" : "Go to the exit door 🚪"}</button></div>`;
+    $("bNext").onclick = () => { if (st.room < ROOMS.length - 1) { st.room++; st.phase = "room"; st.plays = 0; } else st.phase = "exit"; save(); play(); };
+  }
+
+  function exitRoom() {
+    app.innerHTML = header() + `<div class="card" id="exitCard" style="text-align:center"><div style="font-size:54px">🚪</div><h2>The exit door</h2>
+      <p>The door needs a <b>5-letter password</b>. Rearrange your letters to make an English word.</p>
+      <p class="sub">Clue: it is the colour of trees, and it means “good for the environment”.</p>
+      <input class="code" id="iCode" maxlength="5" autocomplete="off" spellcheck="false"><div class="msg" id="msg"></div>
+      <button class="btn gold" id="bOpen">Open the door</button></div>`;
+    const go = () => {
+      const v = $("iCode").value.trim().toUpperCase();
+      if (v === CODE) { st.done = true; st.finished = now(); save(); saveBest(); result(); return; }
+      st.wrongs++; st.penalty += PENALTY; save();
+      const m = $("msg"); m.className = "msg bad"; m.textContent = `Wrong password. +${PENALTY} seconds.`;
+      const c = $("exitCard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+    };
+    $("bOpen").onclick = go; $("iCode").onkeydown = e => { if (e.key === "Enter") go(); };
+  }
+
+  function stars() { const t = elapsed(); if (st.wrongs <= 2 && !st.hintUsed && t <= 25 * 60) return 3; if (st.wrongs <= 5 && t <= 35 * 60) return 2; return 1; }
+  function saveBest() { const b = best(), t = elapsed(); if (!b || t < b.time) try { localStorage.setItem(LS + "_best", JSON.stringify({ time: t, name: st.name })); } catch (e) {} }
+  function result() {
+    clearInterval(tickInt);
+    const s = stars(), b = best();
+    app.innerHTML = `<div class="hero"><div class="icon">🎉</div><h1>You escaped!</h1><div style="opacity:.8">Well done, ${st.name}!</div></div>
+      <div class="card"><div class="stars">${"★".repeat(s)}${"☆".repeat(3 - s)}</div>
+      <table class="rs"><tr><td>Escape time (with penalties)</td><td>${fmt(elapsed())}</td></tr>
+      <tr><td>Wrong attempts</td><td>${st.wrongs}</td></tr><tr><td>Penalty time</td><td>+${fmt(st.penalty)}</td></tr>
+      <tr><td>Hint used</td><td>${st.hintUsed ? "Yes" : "No"}</td></tr>
+      ${b ? `<tr><td>Best time on this device</td><td>${fmt(b.time)}</td></tr>` : ""}</table>
+      <p class="sub" style="text-align:center">⭐⭐⭐: under 25 minutes, at most 2 wrong attempts, no hint · ⭐⭐: under 35 minutes, at most 5 wrong attempts</p>
+      <p class="sub" style="text-align:center">Take a screenshot and send it to your teacher!</p>
+      <button class="btn gold" id="bAgain">Play again (new shuffle) 🔁</button></div>`;
+    $("bAgain").onclick = () => { const n = st.name; newGame(n); play(); };
+  }
+
+  // ---------- audio ----------
+  function playAudio() {
+    if (st.plays >= MAX_PLAYS || (audio && !audio.paused)) return;
+    st.plays++; save();
+    const R = ROOMS[st.room]; audio = new Audio(R.audio);
+    const bp = $("bPlay"), bar = $("aBar"), lab = $("aLab");
+    bp.disabled = true; bp.textContent = "♪ Playing…";
+    audio.ontimeupdate = () => { if (audio && audio.duration) { bar.style.width = audio.currentTime / audio.duration * 100 + "%"; lab.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration); } };
+    audio.onended = () => { const left = MAX_PLAYS - st.plays; bp.textContent = "▶ Play"; bp.disabled = left <= 0; lab.textContent = left > 0 ? `${left} play${left > 1 ? "s" : ""} left` : "No plays left"; };
+    audio.play().catch(() => { st.plays--; save(); bp.disabled = false; bp.textContent = "▶ Play"; });
+  }
+  function stopAudio() { if (audio) { try { audio.pause(); } catch (e) {} audio = null; } }
+
+  if (st && st.started) play(); else startScreen();
+})();
+</script>
+</body>
+</html>
