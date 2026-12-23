@@ -405,11 +405,12 @@
   };
   function showReview() {
     const K = key(), ids = Object.keys(QBY).sort((a, b) => st.no[a] - st.no[b]);
-    let h = `<div class="card" style="margin-top:14px"><h1>Review answers</h1>`;
+    const more = st.history.length <= C.maxRetakes;
+    let h = `<div class="card" style="margin-top:14px"><h1>Review answers</h1>` + (more ? `<p class="note">✘ = wrong. Correct answers are shown after your last attempt.</p>` : "");
     ids.forEach(id => {
       const q = QBY[id], k = K[id], a = st.ans[id], ok = st.per[id];
       const ks = Array.isArray(k) ? k[0] : q.opts[k], as = !answered(id) ? "(blank)" : Array.isArray(k) ? a : q.opts[a];
-      h += `<div class="rv"><span>${st.no[id]}. ${ok ? "✔" : "✘"} ${as}</span>${ok ? "" : `<b style="color:var(--ok)">${ks}</b>`}</div>`;
+      h += `<div class="rv"><span>${st.no[id]}. ${ok ? "✔" : "✘"} ${as}</span>${ok || more ? "" : `<b style="color:var(--ok)">${ks}</b>`}</div>`;
     });
     $("reviewBox").innerHTML = h + "</div>"; $("bReview").disabled = true;
   }
