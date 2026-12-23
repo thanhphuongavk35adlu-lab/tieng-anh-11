@@ -8,7 +8,7 @@ window.CONFIG = {
   requireFullscreen: true,
   retakePassword: "TP2027",       // Mật khẩu làm lại cô đưa cho học sinh gặp sự cố – NÊN ĐỔI
   maxRetakes: 1,                  // Mỗi học sinh được làm lại tối đa 1 lần, tính điểm lần cao nhất
-  showReview: false,              // true = sau khi nộp, học sinh xem lại đáp án
+  showReview: true,               // true = sau khi nộp, học sinh xem lại đáp án
   teacherPin: "1102",             // PIN khu vực giáo viên (kiểm tra mã xác nhận, xóa bài trên máy) – NÊN ĐỔI
   secret: "TP-E11-45-2027",       // Chuỗi bí mật tạo mã xác nhận – NÊN ĐỔI
 };
