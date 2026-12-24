@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2a44">
+<title>English 11 – 45-Minute Test · Đề 2</title>
+<style>
+  :root { --navy:#1f2a44; --ink:#1f2a44; --muted:#6b7280; --line:#ece4d8; --bg:#fbf6ef; --card:#fff; --soft:#fff8ea; --softline:#f3e2b8; --ok:#15803d; --bad:#b91c1c; --sel:#eef2fb; --fs:17px; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  body.lock { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .page { max-width:680px; margin:0 auto; padding:16px 14px 30px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .head { display:flex; gap:14px; align-items:center; margin-bottom:14px; }
+  .logo { width:72px; height:72px; border-radius:16px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:34px; flex:none; }
+  .tag { display:inline-block; background:#fde8e8; color:#c53030; font-weight:700; font-size:12px; letter-spacing:.06em; padding:3px 10px; border-radius:99px; }
+  h1 { font-size:21px; margin:6px 0 2px; }
+  .sub { color:var(--muted); font-size:14px; }
+  label.f { display:block; font-weight:600; margin:14px 0 6px; }
+  input.in { width:100%; padding:12px 14px; border:1px solid var(--line); background:#fffdf8; border-radius:12px; font-size:16px; color:var(--ink); }
+  .rules { background:var(--soft); border:1px solid var(--softline); border-radius:14px; padding:14px 16px; margin:22px 0 14px; font-size:15px; }
+  .rules ul { margin:8px 0 0; padding-left:20px; } .rules li { margin:4px 0; }
+  .btn { display:block; width:100%; border:0; border-radius:14px; padding:14px; font-weight:700; font-size:16px; cursor:pointer; background:var(--navy); color:#fff; }
+  .btn:disabled { opacity:.35; cursor:not-allowed; }
+  .btn.light { background:#f1ece3; color:var(--navy); }
+  .btn.sm { display:inline-block; width:auto; padding:8px 14px; font-size:14px; border-radius:10px; }
+  .foot { text-align:center; color:var(--muted); font-size:13px; margin-top:12px; }
+  .foot a { color:var(--muted); }
+  .bar { position:sticky; top:0; z-index:10; background:var(--bg); padding:10px 0 8px; }
+  .barrow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; }
+  .pill { background:#fff; border:1px solid var(--line); border-radius:99px; padding:5px 11px; font-weight:600; }
+  .pill.warn { color:#b45309; }
+  .pill.time { font-variant-numeric:tabular-nums; }
+  .pill.time.low { background:#fee2e2; border-color:#fca5a5; color:#b91c1c; }
+  .sp { flex:1; }
+  .prog { height:6px; background:#efe7da; border-radius:99px; overflow:hidden; margin-top:8px; } .prog i { display:block; height:100%; background:var(--navy); width:0; }
+  .kind { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#9a7b4f; }
+  .instr { font-weight:600; margin:4px 0 12px; }
+  .stem { font-size:var(--fs); margin-bottom:12px; }
+  .stem .lines div { margin:3px 0; }
+  .passage { font-size:var(--fs); background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-align:justify; max-height:46vh; overflow:auto; margin-bottom:14px; }
+  .passage.full { max-height:none; }
+  .passage p { margin:0 0 8px; } .passage .pt { text-align:center; font-weight:700; }
+  .passage .bl.cur { background:#ffe58a; border-radius:4px; padding:0 3px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border:1.5px solid var(--line); border-radius:14px; cursor:pointer; background:#fff; margin-bottom:9px; font-size:var(--fs); }
+  .opt .lt { flex:none; width:26px; height:26px; border-radius:50%; border:1.5px solid #cfc6b8; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  .opt.sel { border-color:var(--navy); background:var(--sel); }
+  .opt.sel .lt { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .lq { border-top:1px dashed var(--line); padding-top:12px; margin-top:12px; }
+  .lq .opt { padding:9px 12px; margin-bottom:6px; }
+  .tf { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  input.gap { width:100%; max-width:300px; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-size:16px; }
+  .player { display:flex; align-items:center; gap:10px; background:var(--soft); border:1px solid var(--softline); border-radius:14px; padding:10px 14px; margin-bottom:14px; }
+  .pbar { flex:1; height:8px; background:#fff; border-radius:99px; overflow:hidden; } .pbar i { display:block; height:100%; width:0; background:var(--navy); }
+  .tools { display:flex; gap:6px; justify-content:flex-end; margin:-4px 0 8px; }
+  .note { color:var(--muted); font-size:13px; text-align:center; margin-top:8px; }
+  .big { font-size:48px; font-weight:800; text-align:center; }
+  .code { font:700 28px/1 ui-monospace, Consolas, monospace; letter-spacing:.15em; text-align:center; background:var(--soft); border:1px dashed var(--softline); border-radius:12px; padding:12px; margin:10px 0; }
+  table.rs { width:100%; border-collapse:collapse; margin:8px 0 14px; } table.rs td { padding:7px 4px; border-bottom:1px solid var(--line); } table.rs td:last-child { text-align:right; font-weight:700; }
+  .rv { display:flex; justify-content:space-between; gap:10px; padding:9px 12px; border:1px solid var(--line); border-radius:12px; margin-bottom:6px; background:#fff; }
+  .ov { position:fixed; inset:0; background:rgba(20,26,42,.86); z-index:50; display:none; align-items:center; justify-content:center; padding:18px; }
+  .ov .card { max-width:460px; width:100%; max-height:92vh; overflow:auto; }
+  .ov.top { z-index:60; }
+  .wm { position:fixed; inset:0; pointer-events:none; z-index:40; opacity:.05; font-weight:700; font-size:18px; overflow:hidden; display:none; }
+  .wm span { position:absolute; transform:rotate(-28deg); white-space:nowrap; }
+  .hide { display:none !important; }
+  @media print { body * { display:none !important; } }
+</style>
+</head>
+<body>
+<noscript>Please enable JavaScript.</noscript>
+<div class="wm" id="wm"></div>
+
+<!-- START -->
+<div class="page" id="vStart">
+  <div class="card">
+    <div class="head"><div class="logo">🎧</div><div><span class="tag">TEST</span><h1 id="tTitle"></h1><div class="sub" id="tSub"></div></div></div>
+    <label class="f" for="iName">Full name</label><input class="in" id="iName" placeholder="e.g. Nguyễn Văn An" autocomplete="off">
+    <label class="f" for="iClass">Class</label><input class="in" id="iClass" placeholder="e.g. 11A1" autocomplete="off">
+    <div class="rules"><b>Quy định làm bài – em đọc kỹ nhé</b><ul id="rules"></ul></div>
+    <button class="btn" id="bStart">Start the test</button>
+  </div>
+  <p class="foot">© English Department · <a href="#" id="aTeacher">Teacher</a></p>
+</div>
+
+<!-- EXAM -->
+<div class="page hide" id="vExam">
+  <div class="bar">
+    <div class="barrow"><span class="pill" id="pPos"></span><span class="pill warn" id="pWarn"></span><span class="sp"></span><span class="pill time" id="pTime">⏱ 45:00</span><button class="btn sm" id="bSubmitTop">Submit</button></div>
+    <div class="prog"><i id="progI"></i></div>
+  </div>
+  <div class="card" id="stage"></div>
+  <p class="note">You cannot go back to previous questions.</p>
+</div>
+
+<!-- RESULT -->
+<div class="page hide" id="vResult"></div>
+
+<!-- overlays -->
+<div class="ov" id="ovWarn"><div class="card" style="text-align:center">
+  <div style="font-size:42px">⚠️</div><h1 id="wTitle">You left the test screen</h1>
+  <p id="wMsg"></p><button class="btn" id="bBack">Tap here to return to full screen</button></div></div>
+<div class="ov" id="ovConfirm"><div class="card" style="text-align:center">
+  <h1>Submit your test?</h1><p id="cMsg"></p>
+  <button class="btn" id="bYes">Yes, submit now</button><p></p><button class="btn light" id="bNo">Keep working</button></div></div>
+<div class="ov" id="ovPass"><div class="card">
+  <div class="tools"><button class="btn sm light" data-fs="-1">A−</button><button class="btn sm light" data-fs="1">A+</button></div>
+  <div class="kind">📖 Reading passage</div><div class="passage full" id="passFull" style="max-height:62vh"></div>
+  <button class="btn" id="bClosePass">← Back to the question</button></div></div>
+<div class="ov top" id="ovRetake"><div class="card">
+  <h1>Retake the test</h1><p class="sub">Enter the retake password from your teacher.</p>
+  <input class="in" id="rPass" type="password" autocomplete="off"><p id="rMsg" style="color:var(--bad);font-weight:600"></p>
+  <button class="btn" id="bRetakeGo">Start the retake</button><p></p><button class="btn light" id="bRetakeNo">Cancel</button></div></div>
+<div class="ov top" id="ovTeacher"><div class="card">
+  <h1>Teacher</h1>
+  <div id="tLock"><label class="f">PIN</label><input class="in" id="tPin" type="password" inputmode="numeric"><p></p><button class="btn" id="bUnlock">Unlock</button></div>
+  <div id="tPanel" class="hide">
+    <label class="f">Full name</label><input class="in" id="vName"><label class="f">Class</label><input class="in" id="vClass">
+    <label class="f">Correct answers</label><input class="in" id="vCorrect" inputmode="numeric"><label class="f">Warnings</label><input class="in" id="vWarn" inputmode="numeric">
+    <label class="f">Confirmation code</label><input class="in" id="vCode" inputmode="numeric">
+    <p id="vRes" style="font-weight:700"></p><button class="btn" id="bVerify">Verify code</button><p></p>
+    <button class="btn light" id="bClear">Clear this device (allow a new attempt)</button>
+  </div>
+  <p></p><button class="btn light" id="bCloseT">Close</button></div></div>
+
+<script src="config-de-2.js"></script>
+<script src="quiz-data-de-2.js"></script>
+<script>
+(function () {
+  "use strict";
+  const C = window.CONFIG, SEC = window.QUIZ.sections, LS = "e11_45min_de2_v1";
+  const $ = id => document.getElementById(id);
+  const L = ["A", "B", "C", "D"];
+  const QBY = {}; SEC.forEach((s, si) => s.questions.forEach(q => { q.si = si; QBY[q.id] = q; }));
+  const TOTAL = Object.keys(QBY).length;
+  const FIRST_PASS = { "de2_audio_part1.mp3": 91, "de2_audio_part2.mp3": 112 }; // end of the first listening (seconds)
+  let st = null, tickInt = null, audio = null, submitting = false, lastW = 0, guarded = false, unloading = false;
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } };
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} };
+  const now = () => Date.now();
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const normName = s => String(s).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+  const makeCode = (name, cls, correct, warn) => String(hash([normName(name), normName(cls), +correct, +warn, C.secret].join("|")) % 900000 + 100000);
+  function key() { const k = "TP-E11-45M", b = atob(window.QK); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i) ^ k.charCodeAt(i % k.length); return JSON.parse(new TextDecoder().decode(u)); }
+  const answered = id => { const v = st.ans[id]; return v !== undefined && v !== null && String(v).trim() !== ""; };
+  const countAnswered = () => Object.keys(QBY).filter(answered).length;
+
+  // ---------- start screen ----------
+  $("tTitle").textContent = C.title; $("tSub").textContent = C.subtitle; document.title = C.title;
+  $("rules").innerHTML = [
+    `Bài có ${TOTAL} câu (Phần A – Nghe và Phần B – Ngôn ngữ, Đọc), hiện từng câu một. Thời gian làm bài: <b>${C.totalMinutes} phút</b>, đồng hồ đếm ngược ở góc trên.`,
+    `Làm xong sớm thì em bấm "Submit" luôn, không cần chờ hết giờ. Hết ${C.totalMinutes} phút, bài tự động nộp.`,
+    "Phần nghe có 2 bài. Mỗi bài tự phát <b>1 lần duy nhất</b> (đọc 2 lượt), không tạm dừng, không tua. Em làm 5 câu ngay trong lúc nghe. Nhớ mang tai nghe.",
+    "Phần đọc: em đọc bài trước rồi làm câu hỏi. Bấm 📖 Passage để xem lại bài bất cứ lúc nào.",
+    "Câu đã làm thì không quay lại sửa được. Mỗi bạn có thứ tự câu hỏi và đáp án khác nhau.",
+    `Không rời khỏi màn hình làm bài (chuyển ứng dụng, mở tab khác, tắt màn hình). Mỗi lần rời đi, em bị ${C.teacherName} nhắc 1 lần. Bị nhắc ${C.maxWarnings} lần, bài tự động nộp.`,
+    "Tải lại trang cũng tính 1 lần nhắc.",
+    "Em chỉ được làm 1 lần. Nộp bài xong, em chụp màn hình kết quả (có mã xác nhận) gửi cô.",
+    `Nếu bị sự cố (bị out, sập máy, hết pin…), em báo cô để lấy mật khẩu làm lại. Mỗi em chỉ được làm lại ${C.maxRetakes} lần, cô tính điểm lần cao nhất.`,
+    "Phần viết (Proposal – Energy Saving Week) em làm trên giấy theo hướng dẫn của cô.",
+    "Nhập đúng họ tên có dấu và lớp của mình nhé.",
+  ].map(x => `<li>${x}</li>`).join("");
+
+  // ---------- personal step list ----------
+  function buildSteps(seed) {
+    const r = rng(seed), steps = [];
+    const blocks = SEC.map((s, si) => ({ s, si }));
+    blocks.filter(b => b.s.kind === "listening").forEach(b => steps.push({ t: "listen", si: b.si }));
+    shuf(blocks.filter(b => b.s.kind !== "listening"), r).forEach(b => {
+      if (b.s.kind === "rc" || b.s.kind === "cloze") steps.push({ t: "pre", si: b.si });
+      let qs = b.s.questions.map(q => q.id);
+      if (b.s.kind !== "cloze") qs = shuf(qs, r);
+      qs.forEach(id => steps.push({ t: "q", si: b.si, q: id }));
+    });
+    steps.push({ t: "end" });
+    const no = {}, ord = {}; let k = 0;
+    steps.forEach(s => { const ids = s.t === "listen" ? SEC[s.si].questions.map(q => q.id) : s.t === "q" ? [s.q] : []; ids.forEach(id => { no[id] = ++k; }); });
+    Object.keys(QBY).forEach(id => { const q = QBY[id]; if (q.opts) ord[id] = q.fixed ? q.opts.map((_, i) => i) : shuf(q.opts.map((_, i) => i), r); });
+    return { steps, no, ord };
+  }
+  function newAttempt(name, cls, history) {
+    const b = buildSteps(hash(name + "|" + cls + "|" + now()));
+    st = { name, cls, started: now(), steps: b.steps, no: b.no, ord: b.ord, idx: 0, stepStart: now(), ans: {}, warn: 0, log: [], done: false, history: history || [] };
+    save();
+  }
+
+  $("bStart").onclick = async () => {
+    const name = $("iName").value.trim().replace(/\s+/g, " "), cls = $("iClass").value.trim().toUpperCase();
+    if (name.split(" ").length < 2 || !cls) { alert("Please enter your full name and class."); return; }
+    newAttempt(name, cls, []); await full(); enterExam();
+  };
+
+  async function full() { if (!C.requireFullscreen) return; const el = document.documentElement; try { if (el.requestFullscreen) await el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); } catch (e) {} }
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const fsSupported = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+  function enterExam() {
+    submitting = false;
+    ["vStart", "vResult"].forEach(v => $(v).classList.add("hide")); $("vExam").classList.remove("hide"); document.body.classList.add("lock");
+    const wm = $("wm"); let h = ""; for (let y = 0; y < 12; y++) for (let x = 0; x < 4; x++) h += `<span style="top:${y * 9}%;left:${x * 28 - 8 + (y % 2) * 14}%">${st.name} · ${st.cls}</span>`; wm.innerHTML = h; wm.style.display = "block";
+    guards(); render(); clearInterval(tickInt); tickInt = setInterval(tick, 250); tick();
+  }
+
+  function tick() {
+    if (!st || st.done) return;
+    const left = C.totalMinutes * 60 - (now() - st.started) / 1000;
+    $("pTime").textContent = "⏱ " + fmt(left); $("pTime").classList.toggle("low", left < 300);
+    if (left <= 0) { submit(true, "Time is up"); return; }
+    updListenNext();
+    const cur = st.steps[st.idx];
+    if (cur && cur.t === "listen" && (now() - st.stepStart) / 1000 >= (SEC[cur.si].audioSec || 0) + 2) {
+      const bn = $("bNext"); if (bn && bn.disabled) { bn.disabled = false; const lab = $("aLab"); if (lab) lab.textContent = "The recording has ended"; }
+    }
+  }
+  function next() { stopAudio(); st.idx++; st.stepStart = now(); save(); render(); }
+  function updListenNext() {
+    const s = st.steps[st.idx]; if (!s || s.t !== "listen") return;
+    const sec = SEC[s.si], heardOnce = (now() - st.stepStart) / 1000 >= (sec.firstPassSec || FIRST_PASS[sec.audio] || sec.audioSec || 0);
+    const bn = $("bNext"); if (bn && heardOnce && sec.questions.every(q => answered(q.id))) bn.disabled = false;
+  }
+
+  // ---------- render ----------
+  function optHTML(q) {
+    const ord = st.ord[q.id], two = q.opts.length === 2;
+    return `<div class="${two ? "tf" : ""}">` + ord.map((oi, k) => `<div class="opt${st.ans[q.id] === oi ? " sel" : ""}" data-q="${q.id}" data-o="${oi}"><span class="lt">${two ? (oi ? "F" : "T") : L[k]}</span><span>${q.opts[oi]}</span></div>`).join("") + `</div>`;
+  }
+  function passageHTML(sec, curId) {
+    let h = sec.passageTitle ? `<p class="pt">${sec.passageTitle}</p>` : "";
+    h += sec.passage.map(p => `<p>${p}</p>`).join("");
+    return h.replace(/<b class="bl" data-b="(q\d+)">\(\d+\)<\/b>/g, (_, id) => `<b class="bl${id === curId ? " cur" : ""}">(${st.no[id]})</b>`);
+  }
+  const tools = `<div class="tools"><button class="btn sm light" data-fs="-1">A−</button><button class="btn sm light" data-fs="1">A+</button></div>`;
+  const qBody = q => {
+    if (q.lines) return `<div class="stem"><div class="lines">${q.lines.map(l => `<div>${l}</div>`).join("")}</div></div>`;
+    if (q.compact) return `<div class="stem">Choose the best option for blank <b>(${st.no[q.id]})</b>.</div>`;
+    return `<div class="stem">${q.stem}</div>`;
+  };
+
+  function render() {
+    const stage = $("stage"); $("pWarn").textContent = `⚠ ${st.warn}/${C.maxWarnings}`;
+    $("progI").style.width = (countAnswered() / TOTAL * 100) + "%";
+    const s = st.steps[st.idx];
+    if (s.t === "end") {
+      $("pPos").textContent = "Finished";
+      const n = countAnswered();
+      stage.innerHTML = `<div style="text-align:center;font-size:40px">🏁</div><h1 style="text-align:center">You have reached the end of the test</h1>
+        <p class="sub" style="text-align:center">You answered <b>${n}/${TOTAL}</b> questions.${n < TOTAL ? " Unanswered questions get no points." : ""}</p><p></p>
+        <button class="btn" id="bFinal">Submit my test</button>`;
+      $("bFinal").onclick = () => submit(false, "Submitted by student");
+      return;
+    }
+    const sec = SEC[s.si];
+    if (s.t === "listen") {
+      const qs = sec.questions;
+      $("pPos").textContent = `Questions ${st.no[qs[0].id]}–${st.no[qs[qs.length - 1].id]}/${TOTAL}`;
+      let h = `<div class="kind">${sec.title}</div><div class="instr">${sec.instr}</div>
+        <div class="player"><span>🎧</span><div class="pbar"><i id="aBar"></i></div><small id="aLab">Loading…</small></div>`;
+      if (sec.passage) h += `<div class="passage full">${passageHTML(sec)}</div>`;
+      qs.forEach(q => {
+        h += `<div class="lq"><b>${st.no[q.id]}.</b> `;
+        if (q.type === "text") h += `Blank (${st.no[q.id]}): <input class="gap" data-q="${q.id}" maxlength="30" autocomplete="off" spellcheck="false" value="${String(st.ans[q.id] || "").replace(/"/g, "&quot;")}">`;
+        else h += `${q.stem}${optHTML(q)}`;
+        h += `</div>`;
+      });
+      h += `<p></p><button class="btn" id="bNext" disabled>Next →</button><p class="note">The Next button opens after you have listened at least once and answered all 5 questions, or when the recording ends.</p>`;
+      stage.innerHTML = h; playAudio(sec); updListenNext();
+    } else if (s.t === "pre") {
+      $("pPos").textContent = "Reading";
+      stage.innerHTML = `${tools}<div class="kind">${sec.title}</div><div class="instr">${sec.instr}</div>
+        <div class="passage full">${passageHTML(sec)}</div><button class="btn" id="bGo">Start the questions →</button>`;
+      $("bGo").onclick = next;
+    } else {
+      const q = QBY[s.q];
+      $("pPos").textContent = `Question ${st.no[q.id]}/${TOTAL}`;
+      let h = `<div class="kind">${sec.title}</div>`;
+      if (sec.kind === "cloze") h += `${tools}<div class="passage" id="pass">${passageHTML(sec, q.id)}</div>`;
+      if (sec.kind === "rc") h += `<div class="tools"><button class="btn sm light" id="bPass">📖 Passage</button></div>`;
+      if (sec.kind === "arr" || sec.kind === "mcq") h += `<div class="instr">${sec.instr}</div>`;
+      h += qBody(q) + optHTML(q) + `<p></p><button class="btn" id="bNext" ${answered(q.id) ? "" : "disabled"}>Next question →</button>`;
+      stage.innerHTML = h; window.scrollTo(0, 0);
+      const p = $("pass"), cur = stage.querySelector(".bl.cur"); if (p && cur) p.scrollTop = cur.offsetTop - p.offsetTop - p.clientHeight / 3;
+    }
+    const bn = $("bNext"); if (bn) bn.onclick = next;
+    const bp = $("bPass"); if (bp) bp.onclick = () => { $("passFull").innerHTML = passageHTML(sec); $("ovPass").style.display = "flex"; };
+  }
+
+  // ---------- interaction ----------
+  $("stage").addEventListener("click", e => {
+    const op = e.target.closest(".opt"); if (!op) return;
+    st.ans[op.dataset.q] = +op.dataset.o; save();
+    op.parentNode.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === op));
+    const s = st.steps[st.idx], bn = $("bNext"); if (bn && s.t === "q") bn.disabled = false;
+    updListenNext();
+    $("progI").style.width = (countAnswered() / TOTAL * 100) + "%";
+  });
+  $("stage").addEventListener("input", e => { const g = e.target.closest(".gap"); if (g) { st.ans[g.dataset.q] = g.value; save(); updListenNext(); $("progI").style.width = (countAnswered() / TOTAL * 100) + "%"; } });
+  document.addEventListener("click", e => { const f = e.target.closest("[data-fs]"); if (f) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs")) || 17; document.documentElement.style.setProperty("--fs", Math.min(24, Math.max(14, cur + +f.dataset.fs)) + "px"); } });
+  $("bClosePass").onclick = () => { $("ovPass").style.display = "none"; };
+  $("bSubmitTop").onclick = () => { const n = countAnswered(); $("cMsg").innerHTML = n < TOTAL ? `You have answered <b>${n}/${TOTAL}</b> questions. Unanswered questions get no points.` : "You have answered all the questions."; $("ovConfirm").style.display = "flex"; };
+  $("bNo").onclick = () => { $("ovConfirm").style.display = "none"; };
+  $("bYes").onclick = () => { $("ovConfirm").style.display = "none"; submit(false, "Submitted by student"); };
+
+  // ---------- audio: plays once; after a reload it continues from the right second ----------
+  function playAudio(sec) {
+    stopAudio();
+    const el = (now() - st.stepStart) / 1000, lab = $("aLab"), bar = $("aBar");
+    const ended = () => { lab.textContent = "The recording has ended"; bar.style.width = "100%"; const bn = $("bNext"); if (bn) bn.disabled = false; };
+    if (el >= (sec.audioSec || 0)) { ended(); return; }
+    const a = new Audio(sec.audio); audio = a; a.preload = "auto";
+    a.addEventListener("loadedmetadata", () => { if (el > 1) a.currentTime = Math.min(el, a.duration - 0.5); });
+    a.addEventListener("timeupdate", () => { if (a.duration) { bar.style.width = a.currentTime / a.duration * 100 + "%"; lab.textContent = fmt(a.currentTime) + " / " + fmt(a.duration); } });
+    a.addEventListener("ended", ended);
+    a.addEventListener("pause", () => { if (audio === a && !a.ended && !st.done) setTimeout(() => { if (audio === a && a.paused && !a.ended) a.play().catch(() => {}); }, 200); });
+    a.play().catch(() => {
+      lab.innerHTML = `<button class="btn sm" id="bPlay">▶ Tap to listen</button>`;
+      $("bPlay").onclick = () => { a.currentTime = Math.max(0, Math.min((now() - st.stepStart) / 1000, (sec.audioSec || 1) - 1)); a.play(); };
+    });
+  }
+  function stopAudio() { if (audio) { const a = audio; audio = null; try { a.pause(); } catch (e) {} } }
+
+  // ---------- anti-cheat ----------
+  window.addEventListener("beforeunload", () => { unloading = true; });
+  window.addEventListener("pagehide", () => { unloading = true; });
+  function warn(reason) {
+    if (!st || st.done || submitting) return;
+    if (unloading && reason !== "You reloaded the page") return;
+    if (now() - lastW < 1500) return; lastW = now();
+    st.warn++; st.log.push(new Date().toLocaleTimeString("vi-VN") + " – " + reason); save();
+    $("pWarn").textContent = `⚠ ${st.warn}/${C.maxWarnings}`;
+    if (st.warn >= C.maxWarnings) { submit(true, `${C.maxWarnings} warnings`); return; }
+    $("wTitle").textContent = reason;
+    $("wMsg").innerHTML = `Warning <b>${st.warn}/${C.maxWarnings}</b>. After ${C.maxWarnings} warnings, your test will be submitted automatically.`;
+    $("ovWarn").style.display = "flex";
+  }
+  function guards() {
+    if (guarded) return; guarded = true;
+    document.addEventListener("visibilitychange", () => { if (document.hidden) warn("You left the test screen"); });
+    window.addEventListener("blur", () => setTimeout(() => { if (!document.hasFocus() && !document.hidden) warn("You switched to another window"); }, 400));
+    const fsEv = () => { if (C.requireFullscreen && fsSupported() && !isFull() && st && !st.done && !submitting) warn("You exited full screen"); };
+    document.addEventListener("fullscreenchange", fsEv); document.addEventListener("webkitfullscreenchange", fsEv);
+    ["copy", "cut", "paste", "contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (document.body.classList.contains("lock")) e.preventDefault(); }));
+    document.addEventListener("selectstart", e => { if (document.body.classList.contains("lock") && (!e.target.closest || !e.target.closest("input"))) e.preventDefault(); });
+    document.addEventListener("keydown", e => {
+      if (!document.body.classList.contains("lock")) return;
+      const k = (e.key || "").toLowerCase();
+      if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && ["c", "v", "x", "u", "s", "p", "a", "f"].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k))) e.preventDefault();
+      if (e.key === "PrintScreen") { try { navigator.clipboard.writeText(""); } catch (_) {} warn("You pressed the screenshot key"); }
+    });
+    window.addEventListener("beforeprint", () => warn("You tried to print the page"));
+    $("bBack").onclick = async () => { $("ovWarn").style.display = "none"; await full(); if (audio && audio.paused && !audio.ended) audio.play().catch(() => {}); };
+  }
+
+  // ---------- submit & result ----------
+  const norm = s => String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[.,!?;:]+$/g, "").replace(/\s+/g, " ").trim();
+  function submit(auto, reason) {
+    if (st.done || submitting) return; submitting = true;
+    clearInterval(tickInt); stopAudio();
+    $("ovWarn").style.display = "none"; $("ovConfirm").style.display = "none";
+    const K = key(); let correct = 0; const per = {};
+    Object.keys(QBY).forEach(id => { const k = K[id], a = st.ans[id]; const ok = Array.isArray(k) ? answered(id) && k.includes(norm(a)) : a === k; per[id] = ok; if (ok) correct++; });
+    const score = Math.round(correct * 10 / TOTAL * 100) / 100;
+    const code = makeCode(st.name, st.cls, correct, st.warn);
+    st.history.push({ correct, score, warn: st.warn, code, auto, reason, time: fmt((now() - st.started) / 1000), at: new Date().toLocaleString("en-GB") });
+    Object.assign(st, { done: true, per, lastAns: st.ans }); save();
+    try { if (isFull()) document.exitFullscreen(); } catch (e) {}
+    showResult();
+  }
+  function showResult() {
+    document.body.classList.remove("lock"); $("wm").style.display = "none";
+    ["vStart", "vExam"].forEach(v => $(v).classList.add("hide"));
+    const r = $("vResult"); r.classList.remove("hide");
+    const H = st.history, last = H[H.length - 1], best = H.reduce((a, b) => (b.score > a.score ? b : a), H[0]);
+    let h = `<div class="card"><div style="text-align:center;font-size:44px">✅</div><h1 style="text-align:center">Submitted!</h1>
+      <p class="sub" style="text-align:center">${st.name} · ${st.cls}</p>
+      <div class="big">${last.score.toFixed(2)}<span style="font-size:20px;color:var(--muted)"> / 10</span></div>
+      <table class="rs"><tr><td>Correct answers</td><td>${last.correct}/${TOTAL}</td></tr><tr><td>Warnings</td><td>${last.warn}</td></tr>
+      <tr><td>Time</td><td>${last.time}</td></tr><tr><td>Submission</td><td>${last.auto ? "Automatic – " + last.reason : "By student"}</td></tr>
+      <tr><td>Attempt</td><td>${H.length} of ${1 + C.maxRetakes}</td></tr></table>
+      <div class="sub" style="text-align:center">Confirmation code</div><div class="code">${last.code}</div>`;
+    if (H.length > 1) {
+      h += `<p style="font-weight:700;margin-bottom:4px">All attempts</p>` + H.map((x, i) => `<div class="rv"><span>Attempt ${i + 1} · ${x.correct}/${TOTAL} · code ${x.code}</span><b>${x.score.toFixed(2)}</b></div>`).join("") +
+        `<p style="text-align:center;font-weight:700">Best score: ${best.score.toFixed(2)} / 10</p>`;
+    }
+    h += `<p class="note">Take a screenshot of this page and send it to your teacher.</p>`;
+    if (C.showReview) h += `<p></p><button class="btn light" id="bReview">Review answers</button>`;
+    if (H.length <= C.maxRetakes) h += `<p></p><button class="btn light" id="bRetake">Retake (teacher password needed)</button>`;
+    h += `</div><div id="reviewBox"></div><p class="foot">© English Department · <a href="#" id="aTeacher2">Teacher</a></p>`;
+    r.innerHTML = h;
+    const br = $("bReview"); if (br) br.onclick = showReview;
+    const bt = $("bRetake"); if (bt) bt.onclick = () => { $("rPass").value = ""; $("rMsg").textContent = ""; $("ovRetake").style.display = "flex"; };
+    $("aTeacher2").onclick = e => { e.preventDefault(); openTeacher(); };
+  }
+  $("bRetakeNo").onclick = () => { $("ovRetake").style.display = "none"; };
+  $("bRetakeGo").onclick = async () => {
+    if ($("rPass").value !== String(C.retakePassword)) { $("rMsg").textContent = "Wrong password."; return; }
+    if (st.history.length > C.maxRetakes) { $("rMsg").textContent = "No retakes left."; return; }
+    $("ovRetake").style.display = "none";
+    newAttempt(st.name, st.cls, st.history); await full(); enterExam();
+  };
+  function showReview() {
+    const K = key(), ids = Object.keys(QBY).sort((a, b) => st.no[a] - st.no[b]);
+    const more = st.history.length <= C.maxRetakes;
+    let h = `<div class="card" style="margin-top:14px"><h1>Review answers</h1>` + (more ? `<p class="note">✘ = wrong. Correct answers are shown after your last attempt.</p>` : "");
+    ids.forEach(id => {
+      const q = QBY[id], k = K[id], a = st.ans[id], ok = st.per[id];
+      const ks = Array.isArray(k) ? k[0] : q.opts[k], as = !answered(id) ? "(blank)" : Array.isArray(k) ? a : q.opts[a];
+      h += `<div class="rv"><span>${st.no[id]}. ${ok ? "✔" : "✘"} ${as}</span>${ok || more ? "" : `<b style="color:var(--ok)">${ks}</b>`}</div>`;
+    });
+    $("reviewBox").innerHTML = h + "</div>"; $("bReview").disabled = true;
+  }
+
+  // ---------- teacher panel ----------
+  function openTeacher() { $("ovTeacher").style.display = "flex"; }
+  $("aTeacher").onclick = e => { e.preventDefault(); openTeacher(); };
+  $("bCloseT").onclick = () => { $("ovTeacher").style.display = "none"; };
+  $("bUnlock").onclick = () => { if ($("tPin").value === String(C.teacherPin)) { $("tLock").classList.add("hide"); $("tPanel").classList.remove("hide"); } else alert("Wrong PIN."); };
+  $("bVerify").onclick = () => {
+    const ok = makeCode($("vName").value, $("vClass").value, $("vCorrect").value, $("vWarn").value) === $("vCode").value.trim();
+    $("vRes").textContent = ok ? "✅ Valid code – the result is genuine." : "❌ Code does not match – the result may have been changed.";
+    $("vRes").style.color = ok ? "var(--ok)" : "var(--bad)";
+  };
+  $("bClear").onclick = () => { if (confirm("Delete all attempts on this device so the student can start again?")) { localStorage.removeItem(LS); location.reload(); } };
+
+  // ---------- entry ----------
+  st = load();
+  if (st && st.done) showResult();
+  else if (st && st.started) { enterExam(); warn("You reloaded the page"); }
+})();
+</script>
+</body>
+</html>
