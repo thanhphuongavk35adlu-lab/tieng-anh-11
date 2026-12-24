@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>English 11 – Boss Battle</title>
+<style>
+:root{--bg:#0f1226;--card:#1b1f3b;--ink:#f3f4ff;--muted:#a5a9d6;--ok:#2ecc71;--bad:#ff5c5c;--gold:#ffcc33;--acc:#6c7bff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#2a2f6b,#0f1226 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 24px #0006;margin-bottom:12px}
+h1{font-size:24px;margin:4px 0 6px}h2{font-size:19px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #3a3f73;background:#11142b;color:var(--ink);font-size:16px;margin:6px 0 12px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.98)}.btn.gold{background:var(--gold);color:#2b2100}.btn.ghost{background:#2a2f5a}
+.rules{background:#14183a;border:1px solid #333a7a;border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5;margin-bottom:12px}
+.rules ul{margin:6px 0 0;padding-left:18px}
+.lineup{display:flex;justify-content:space-between;gap:6px;margin:10px 0}
+.lu{flex:1;text-align:center;background:#14183a;border-radius:12px;padding:8px 2px;font-size:11px;color:var(--muted)}
+.lu .e{font-size:28px;display:block}.lu.done{outline:2px solid var(--ok)}.lu.now{outline:2px solid var(--gold);color:var(--ink)}
+.arena{text-align:center;padding:6px 0 4px}
+.boss{font-size:84px;line-height:1;display:inline-block;transition:transform .1s}
+.boss.hit{animation:hit .35s}.boss.attack{animation:atk .4s}
+@keyframes hit{0%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-6deg);filter:brightness(2)}40%{transform:translateX(10px) rotate(5deg)}60%{transform:translateX(-6px)}100%{transform:none}}
+@keyframes atk{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(14px)}100%{transform:scale(1)}}
+.bar{height:16px;background:#0b0d1f;border-radius:10px;overflow:hidden;border:1px solid #3a3f73}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#ff5c5c,#ff9f43);transition:width .4s}
+.tbar{height:6px;background:#0b0d1f;border-radius:6px;overflow:hidden;margin:8px 0 2px}.tbar>i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:6px 0}
+.hearts{font-size:22px;letter-spacing:2px}
+.dmg{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-weight:900;font-size:26px;color:var(--gold);text-shadow:0 2px 6px #000;animation:up .9s forwards;pointer-events:none}
+@keyframes up{to{transform:translate(-50%,-50px);opacity:0}}
+.q{font-size:17px;line-height:1.5;margin:4px 0 10px}
+.psg{background:#11142b;border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15.5px;line-height:1.55;margin-bottom:10px}
+.lines div{background:#11142b;border-radius:10px;padding:8px 10px;margin:5px 0;font-size:15px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border-radius:12px;border:1px solid #3a3f73;background:#232852;color:var(--ink);font-size:16px;cursor:pointer}
+.opt.ok{background:#1e5c3a;border-color:var(--ok)}.opt.bad{background:#6b2330;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:10px 12px;margin-top:6px;font-size:15px;line-height:1.5}
+.fb.ok{background:#173d29}.fb.bad{background:#3d1720}
+.play{display:flex;gap:10px;align-items:center;background:#11142b;border-radius:12px;padding:10px;margin-bottom:10px}
+.play button{border:0;border-radius:50%;width:54px;height:54px;background:var(--gold);font-size:24px;cursor:pointer}
+.play button:disabled{opacity:.4}
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+.ov .card{max-width:460px;width:100%;text-align:center}
+.big{font-size:70px}.stars{font-size:34px;color:var(--gold);letter-spacing:4px}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:6px 4px;border-bottom:1px solid #2d3263}
+.mis{font-size:14px;line-height:1.45;padding:8px 0;border-bottom:1px solid #2d3263}.mis b{color:var(--ok)}
+.combo{color:var(--gold);font-weight:800}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:10px 0}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div class="ov" id="ov"><div class="card" id="ovc"></div></div>
+<script>
+const BOSSES = [{"id": "vocab", "name": "Word Golem", "emoji": "🗿", "color": "#8a6d3b", "skill": "Vocabulary", "hits": 8, "time": 25, "qs": [{"q": "Regular exercise can boost your ____ system.", "o": ["immune", "immunity", "immunize", "immunized"], "ex": "“Immune system” (hệ miễn dịch) is a fixed phrase: we need an adjective before the noun “system”."}, {"q": "Eating a ____ diet with lots of fruit and vegetables is good for your health.", "o": ["balanced", "balance", "balancing", "unbalanced"], "ex": "“A balanced diet” = healthy mix of foods. “Unbalanced” has the opposite meaning."}, {"q": "The ____ gap often causes conflicts between parents and teenagers.", "o": ["generation", "generational", "generate", "general"], "ex": "“The generation gap” = differences between old and young people."}, {"q": "In an extended family, three ____ live under the same roof.", "o": ["generations", "generators", "generals", "genders"], "ex": "Grandparents, parents and children = three generations."}, {"q": "My grandparents are quite ____: they think boys and girls should do different jobs.", "o": ["conservative", "open-minded", "independent", "flexible"], "ex": "“Conservative” = not liking change, holding traditional views."}, {"q": "Smart cities use technology to make life more ____ for residents.", "o": ["convenient", "convenience", "conveniently", "inconvenient"], "ex": "After “more” + “make life” we need an adjective with a positive meaning: convenient."}, {"q": "Many people in big cities suffer from traffic ____ every day.", "o": ["congestion", "congest", "congested", "congesting"], "ex": "After “traffic” we need a noun: traffic congestion = traffic jam."}, {"q": "Viet Nam became a member of ASEAN in ____.", "o": ["1995", "1967", "1997", "2000"], "ex": "Viet Nam joined ASEAN on 28 July 1995. ASEAN itself was founded in 1967."}, {"q": "ASEAN aims to promote peace and ____ in the region.", "o": ["stability", "stable", "stabilise", "stably"], "ex": "“peace and ____”: two nouns joined by “and” → stability."}, {"q": "Burning fossil fuels releases ____ gases into the atmosphere.", "o": ["greenhouse", "greenery", "green-house", "greenish"], "ex": "“Greenhouse gases” (khí nhà kính) such as CO₂ trap heat."}, {"q": "Planting trees is one way to ____ the effects of climate change.", "o": ["reduce", "increase", "release", "produce"], "ex": "Trees absorb CO₂, so they reduce (giảm) the effects of climate change."}, {"q": "Melting ice ____ at the poles cause sea levels to rise.", "o": ["caps", "cups", "capes", "caves"], "ex": "“Ice caps” = large areas of ice at the North and South Poles."}]}, {"id": "gram", "name": "Grammar Dragon", "emoji": "🐉", "color": "#2e7d32", "skill": "Grammar", "hits": 8, "time": 25, "qs": [{"q": "Have you ever ____ yoga?", "o": ["tried", "try", "trying", "tries"], "ex": "Present perfect: have/has + past participle (tried). “Ever” is a sign of present perfect."}, {"q": "I ____ my grandparents last weekend.", "o": ["visited", "have visited", "visit", "am visiting"], "ex": "“Last weekend” = finished time in the past → past simple."}, {"q": "She ____ jogging every morning since she was 20.", "o": ["has gone", "went", "goes", "is going"], "ex": "“Since + a point in time” → present perfect."}, {"q": "You ____ wear a helmet when riding a motorbike. It’s the law.", "o": ["must", "should", "might", "needn’t"], "ex": "A law = strong obligation → must."}, {"q": "You look tired. You ____ go to bed early tonight.", "o": ["should", "mustn’t", "needn’t", "can’t"], "ex": "Giving advice → should."}, {"q": "We ____ wear uniforms on Saturdays, but we can if we want.", "o": ["don’t have to", "mustn’t", "must", "have to"], "ex": "Not necessary (but allowed) → don’t have to. “Mustn’t” = not allowed."}, {"q": "This soup ____ delicious.", "o": ["tastes", "is tasting", "taste", "has tasting"], "ex": "“Taste” describing a quality is a stative verb → not used in continuous: tastes."}, {"q": "I ____ about moving to a smart city next year.", "o": ["am thinking", "think", "thinks", "am think"], "ex": "“Think about” = consider (an action) → can be continuous: am thinking."}, {"q": "____ in a modern city has many advantages.", "o": ["Living", "Live", "Lived", "To living"], "ex": "A gerund (V-ing) can be the subject of a sentence: Living …"}, {"q": "She is interested in ____ about ASEAN cultures.", "o": ["learning", "learn", "to learn", "learned"], "ex": "After a preposition (in) we use a gerund: interested in learning."}, {"q": "____ the report, she sent it to her teacher.", "o": ["Having finished", "Finished", "Having finishing", "To finish"], "ex": "Perfect participle (Having + V3) shows an action finished before another action."}, {"q": "He was praised for ____ the old lady cross the road.", "o": ["having helped", "having help", "helped", "to helped"], "ex": "Perfect gerund after a preposition: for having helped (the action happened before the praise)."}]}, {"id": "arr", "name": "Order Kraken", "emoji": "🐙", "color": "#6a1b9a", "skill": "Sentence Arrangement", "hits": 5, "time": 45, "qs": [{"lines": ["<b>a.</b> Mai: I’ve just joined a yoga class.", "<b>b.</b> Mai: Three times a week, after school.", "<b>c.</b> Tom: That’s great. How often do you go?"], "q": "Choose the correct order.", "o": ["a – c – b", "c – a – b", "c – b – a", "b – a – c"], "ex": "Correct order: a – c – b. Look for linking words and how each line answers the one before."}, {"lines": ["<b>a.</b> Mum: I know, but I worry about your safety.", "<b>b.</b> Son: But all my friends are allowed to!", "<b>c.</b> Mum: You can’t stay out after 10 p.m."], "q": "Choose the correct order.", "o": ["c – b – a", "c – a – b", "b – c – a", "a – b – c"], "ex": "Correct order: c – b – a. Look for linking words and how each line answers the one before."}, {"lines": ["<b>a.</b> Nam: Good idea. Many big cities have serious problems with it.", "<b>b.</b> Nam: What topic should we choose for our project?", "<b>c.</b> Nam: I agree. I’m really interested in that.", "<b>d.</b> Lan: Maybe something about the environment.", "<b>e.</b> Lan: Then let’s write about air pollution."], "q": "Choose the correct order.", "o": ["b – d – c – e – a", "b – c – d – a – e", "d – a – c – e – b", "e – a – b – c – d"], "ex": "Correct order: b – d – c – e – a. Look for linking words and how each line answers the one before."}, {"lines": ["<b>a.</b> Anna: Wow! What did you do there?", "<b>b.</b> Minh: I went to Singapore for an ASEAN youth camp.", "<b>c.</b> Minh: We joined workshops and visited Gardens by the Bay."], "q": "Choose the correct order.", "o": ["b – a – c", "a – b – c", "c – a – b", "a – c – b"], "ex": "Correct order: b – a – c. Look for linking words and how each line answers the one before."}, {"lines": ["<b>a.</b> Therefore, we all need to act now to protect our planet.", "<b>b.</b> It happens when greenhouse gases trap heat in the atmosphere.", "<b>c.</b> This heat makes the ice caps melt quickly.", "<b>d.</b> Global warming is one of the biggest problems today.", "<b>e.</b> As a result, sea levels are rising."], "q": "Choose the correct order.", "o": ["d – b – c – e – a", "a – d – e – b – c", "b – d – c – e – a", "e – c – b – a – d"], "ex": "Correct order: d – b – c – e – a. Look for linking words and how each line answers the one before."}, {"lines": ["<b>a.</b> First, you should eat more fruit and vegetables.", "<b>b.</b> Finally, get enough sleep every night.", "<b>c.</b> Second, try to exercise for at least 30 minutes a day.", "<b>d.</b> If you follow these tips, you will feel much better.", "<b>e.</b> Living a healthy life is not difficult."], "q": "Choose the correct order.", "o": ["e – a – c – b – d", "c – d – a – e – b", "c – a – b – e – d", "a – d – c – b – e"], "ex": "Correct order: e – a – c – b – d. Look for linking words and how each line answers the one before."}, {"lines": ["<b>a.</b> Lucy: It plays music and turns off the lights when we ask it.", "<b>b.</b> Lucy: My family has just bought a smart speaker.", "<b>c.</b> Jack: Really? What can it do?"], "q": "Choose the correct order.", "o": ["b – c – a", "a – c – b", "c – b – a", "c – a – b"], "ex": "Correct order: b – c – a. Look for linking words and how each line answers the one before."}, {"lines": ["Dear Mai,", "<b>a.</b> I’m writing to tell you about my new school.", "<b>b.</b> The teachers are friendly and always ready to help.", "<b>c.</b> I hope you can come and visit me soon.", "<b>d.</b> It’s in the city centre, so it’s very convenient to get there.", "Love, Lan"], "q": "Choose the correct order.", "o": ["a – d – b – c", "d – c – b – a", "c – d – a – b", "b – d – a – c"], "ex": "Correct order: a – d – b – c. Look for linking words and how each line answers the one before."}]}, {"id": "read", "name": "Reading Phantom", "emoji": "👻", "color": "#37474f", "skill": "Reading", "hits": 6, "time": 45, "qs": [{"q": "What is the passage mainly about?", "o": ["An old man’s secrets for a long life", "How to grow vegetables", "The dangers of old age", "A new kind of food"], "ex": "The whole passage describes Mr Ba and the secret of his long life.", "p": "Mr Ba is 92 years old, but he still works in his garden every day. He says the secret of his long life is fresh air, simple food and a positive attitude."}, {"q": "The word “This” refers to ____.", "o": ["the difference between what teens and parents want", "the family business", "teenagers’ careers", "home"], "ex": "“This” = the situation in the sentence before: teens and parents want different things.", "p": "Many teenagers want to choose their own careers. However, their parents sometimes want them to follow the family business. This can lead to arguments at home."}, {"q": "Why will the air be cleaner?", "o": ["Because people will travel in electric buses.", "Because buildings will have no roofs.", "Because nobody will live in the city.", "Because solar panels clean the air."], "ex": "“…driverless electric buses, so the air will be much cleaner.” – “so” shows the result.", "p": "In the city of the future, buildings will produce their own energy from solar panels on their roofs. Residents will travel in driverless electric buses, so the air will be much cleaner."}, {"q": "How many countries founded ASEAN?", "o": ["five", "ten", "seven", "eleven"], "ex": "“founded in 1967 by five countries”.", "p": "ASEAN was founded in 1967 by five countries: Indonesia, Malaysia, the Philippines, Singapore and Thailand. Today it has many more members and works to promote economic growth and cultural exchange."}, {"q": "Which is NOT mentioned as a benefit of mangroves?", "o": ["They provide wood for houses.", "They hold the soil together.", "They protect the coast from waves.", "They are home to fish and birds."], "ex": "Wood for houses is not in the passage. The other three are.", "p": "Mangrove forests are very important. Their roots hold the soil together and protect the coast from strong waves. They are also home to many fish and birds."}, {"q": "The word “concentrate” is closest in meaning to ____.", "o": ["focus", "relax", "sleep", "forget"], "ex": "Concentrate = focus (tập trung).", "p": "Sleep is essential for good health. Teenagers need about 8–10 hours of sleep each night, but many stay up late using their phones. Lack of sleep makes it hard to concentrate at school."}, {"q": "What can be inferred from the passage?", "o": ["Technology can bring generations closer.", "Hoa’s grandparents dislike phones.", "Hoa never talks to her grandparents.", "The Internet existed when they were young."], "ex": "They learnt to video-call and love it → technology connects young and old.", "p": "Although Hoa’s grandparents grew up without the Internet, they now video-call her every week. Hoa taught them how to use a smartphone, and they love seeing her face."}, {"q": "Choose the word that best fits the blank.", "o": ["frequently", "frequent", "frequency", "frequence"], "ex": "After the verb “happening” + “more … than” we need an adverb: frequently.", "p": "Global warming is causing more extreme weather. Heatwaves, floods and droughts are now happening more ____ than in the past."}, {"q": "What is the best title for the passage?", "o": ["How smart homes save energy", "Why lights are expensive", "Living without electricity", "The history of thermostats"], "ex": "The first sentence is the main idea; the rest are examples.", "p": "Smart homes can save energy. For example, smart lights turn off automatically when nobody is in the room, and smart thermostats adjust the temperature by themselves."}, {"q": "Who takes part in the ASEAN Para Games?", "o": ["athletes with disabilities", "only professional footballers", "students from Europe", "retired athletes"], "ex": "“Athletes with disabilities from member countries compete…”.", "p": "The ASEAN Para Games are held after the Southeast Asian Games. Athletes with disabilities from member countries compete in many sports and show great courage and determination."}]}, {"id": "listen", "name": "Sound Titan", "emoji": "🤖", "color": "#c62828", "skill": "Listening", "hits": 5, "time": 25, "qs": [{"q": "What does the woman do now?", "o": ["She cooks at home and eats more vegetables.", "She eats fast food every day.", "She works in a restaurant.", "She has stopped eating vegetables."], "ex": "“…now I cook at home and eat more vegetables.” “Used to” = in the past, not now.", "audio": "lb1.mp3"}, {"q": "What must the boy do before he goes?", "o": ["finish his homework", "clean his room", "buy the tickets", "call his friends"], "ex": "“Only if you finish your homework first…”.", "audio": "lb2.mp3"}, {"q": "What is the speaker talking about?", "o": ["a smart card for transport", "a new metro line", "a parking problem", "a bank account"], "ex": "One smart card to pay for the bus, metro and parking.", "audio": "lb3.mp3"}, {"q": "How many countries were the students from?", "o": ["eight", "ten", "five", "eighteen"], "ex": "“…students from eight countries”.", "audio": "lb4.mp3"}, {"q": "What is the main cause, according to scientists?", "o": ["burning fossil fuels", "cutting down trees", "volcanoes", "farming"], "ex": "“…mainly because of burning fossil fuels”.", "audio": "lb5.mp3"}, {"q": "How old is the girl’s grandma?", "o": ["85", "75", "95", "65"], "ex": "“My grandma is eighty-five…”.", "audio": "lb6.mp3"}, {"q": "Which piece of advice does the woman give?", "o": ["Walk or cycle for short trips.", "Buy a new car.", "Use more air conditioning.", "Fly more often."], "ex": "“…walk or cycle for short trips”.", "audio": "lb7.mp3"}, {"q": "Why does the girl argue with her dad?", "o": ["because of her phone use", "because of her homework", "because of her clothes", "because of her friends"], "ex": "“He thinks I spend too much time on my phone…”.", "audio": "lb8.mp3"}]}];
+(function(){
+const LS="e11_boss_v1", $=id=>document.getElementById(id), app=$("app");
+let S=null, timer=null, tLeft=0, audio=null, playsLeft=0, locked=false;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+let AC=null; function beep(f,d,type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sfxOk=()=>{beep(660,.08);setTimeout(()=>beep(990,.12),80)}, sfxBad=()=>beep(160,.3,"sawtooth");
+
+function lineup(){return `<div class="lineup">${BOSSES.map((b,i)=>`<div class="lu ${S&&S.res[i]?"done":S&&S.bi===i?"now":""}"><span class="e">${S&&S.res[i]?"✅":b.emoji}</span>${b.skill}</div>`).join("")}</div>`}
+
+function start(){
+  const old=load();
+  app.innerHTML=`<div class="card"><div class="sub">ENGLISH 11 · GLOBAL SUCCESS · UNITS 1–5</div><h1>⚔️ Boss Battle</h1>
+  <div class="sub">Defeat 5 bosses – one for each skill in the final exam.</div>${lineup()}
+  <div class="rules"><b>Luật chơi</b><ul>
+  <li>Có 5 trùm: Từ vựng, Ngữ pháp, Sắp xếp câu, Đọc hiểu, Nghe. Đánh bại lần lượt từng trùm.</li>
+  <li>Mỗi câu đúng = 1 đòn đánh. Đúng <b>3 câu liên tiếp</b> = đòn chí mạng (gây gấp đôi sát thương).</li>
+  <li>Em có <b>3 tim</b> cho mỗi trùm. Sai hoặc hết giờ = mất 1 tim. Hết tim thì đấu lại trùm đó.</li>
+  <li>Mỗi câu có đồng hồ đếm ngược. Phần nghe: bấm ▶ để nghe, được nghe tối đa 2 lần; đồng hồ chạy sau khi nghe xong lần 1.</li>
+  <li>Sai câu nào, đọc kỹ giải thích rồi mới bấm Next nhé.</li>
+  <li>Thắng cả 5 trùm, em chụp màn hình kết quả gửi cô Phương.</li></ul></div>
+  ${old&&old.name&&!old.done?`<button class="btn gold" id="bCont">Continue as ${esc(old.name)}</button><p></p>`:""}
+  <input id="iName" placeholder="Your name" maxlength="40" value="${old&&old.name?esc(old.name):""}">
+  <button class="btn" id="bNew">${old&&old.name?"New game":"Start"}</button></div><div class="foot">Use headphones for the Listening boss 🎧</div>`;
+  if($("bCont"))$("bCont").onclick=()=>{S=old;map()};
+  $("bNew").onclick=()=>{const n=$("iName").value.trim();if(!n){$("iName").focus();return}
+    S={name:n,bi:0,t0:Date.now(),res:[],mist:[],cur:null,done:false};save();map()};
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function map(){
+  stopAll(); if(S.bi>=BOSSES.length) return victory();
+  const b=BOSSES[S.bi];
+  app.innerHTML=`<div class="card"><div class="sub">Player: ${esc(S.name)}</div>${lineup()}
+  <div class="arena"><div class="boss">${b.emoji}</div><h2>Boss ${S.bi+1}: ${b.name}</h2><div class="sub">${b.skill} · HP ${b.hits*10} · ${b.time}s per question</div></div>
+  <p></p><button class="btn gold" id="bFight">⚔️ Fight!</button></div>`;
+  $("bFight").onclick=()=>{ if(!S.cur||S.cur.bi!==S.bi) newFight(); battle(); };
+}
+function newFight(prevAtt){
+  const b=BOSSES[S.bi];
+  S.cur={bi:S.bi,hp:b.hits*10,max:b.hits*10,hearts:3,streak:0,order:shuf(b.qs.map((_,i)=>i)),pos:0,att:(prevAtt||0)+1,wrong:[]};save();
+}
+function battle(){
+  stopAll(); locked=false;
+  const b=BOSSES[S.bi], c=S.cur;
+  if(c.pos>=c.order.length){c.order=c.order.concat(shuf(b.qs.map((_,i)=>i)));}
+  const q=b.qs[c.order[c.pos]], opts=shuf(q.o.map((t,i)=>({t,i})));
+  let body="";
+  if(q.p) body+=`<div class="psg">${q.p}</div>`;
+  if(q.lines) body+=`<div class="lines">${q.lines.map(l=>`<div>${l}</div>`).join("")}</div>`;
+  if(q.audio) body+=`<div class="play"><button id="bPlay">▶</button><div><b>Listen</b><div class="sub" id="pInfo">Tap ▶ to play (2 plays)</div></div></div>`;
+  app.innerHTML=`<div class="card" style="position:relative"><div class="row"><span class="sub">Boss ${S.bi+1}/5 · ${b.skill}</span><span class="hearts">${"❤️".repeat(c.hearts)}${"🖤".repeat(3-c.hearts)}</span></div>
+  <div class="arena"><div class="boss" id="boss">${b.emoji}</div><div class="row"><b>${b.name}</b><span class="sub" id="hpT">${c.hp}/${c.max}</span></div>
+  <div class="bar"><i id="hp" style="width:${c.hp/c.max*100}%"></i></div></div>
+  <div class="row"><span class="sub">⏱ <span id="tT">${q.audio?"–":b.time+"s"}</span></span><span class="combo" id="cb">${c.streak>=2?"🔥 Combo x"+c.streak:""}</span></div>
+  <div class="tbar"><i id="tb" style="width:100%"></i></div></div>
+  <div class="card">${body}<div class="q">${q.q}</div><div id="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join("")}</div><div id="fb"></div></div>`;
+  document.querySelectorAll(".opt").forEach(el=>el.onclick=()=>answer(+el.dataset.i,q));
+  if(q.audio){
+    audio=new Audio(q.audio); playsLeft=2; let started=false;
+    const bp=$("bPlay"); const en=()=>document.querySelectorAll(".opt").forEach(e=>e.disabled=false);
+    document.querySelectorAll(".opt").forEach(e=>e.disabled=true);
+    bp.onclick=()=>{ if(playsLeft<=0||!audio.paused) return; playsLeft--; audio.currentTime=0; audio.play().catch(()=>{}); bp.disabled=true; en(); $("pInfo").textContent="Playing…"; };
+    audio.onended=()=>{ $("pInfo").textContent=playsLeft>0?"Tap ▶ to listen again (1 play left)":"No plays left"; bp.disabled=playsLeft<=0; if(!started){started=true;runTimer(b.time,q)} };
+    audio.onerror=()=>{ en(); $("pInfo").textContent="Audio error – answer now"; if(!started){started=true;runTimer(b.time,q)} };
+  } else runTimer(b.time,q);
+}
+function runTimer(sec,q){
+  tLeft=sec; const tot=sec;
+  const tick=()=>{ if(locked) return; tLeft-=.25; const tb=$("tb"),tt=$("tT"); if(tb) tb.style.width=Math.max(0,tLeft/tot*100)+"%"; if(tt) tt.textContent=Math.ceil(Math.max(0,tLeft))+"s";
+    if(tLeft<=0){ clearInterval(timer); answer(-1,q); } };
+  timer=setInterval(tick,250);
+}
+function stopAll(){ clearInterval(timer); if(audio){try{audio.pause()}catch(e){} audio=null;} }
+function answer(i,q){
+  if(locked) return; locked=true; stopAll();
+  const b=BOSSES[S.bi], c=S.cur, ok=i===0;
+  document.querySelectorAll(".opt").forEach(el=>{el.disabled=true; const k=+el.dataset.i; if(k===0) el.classList.add("ok"); else if(k===i) el.classList.add("bad");});
+  const boss=$("boss");
+  if(ok){
+    c.streak++; const crit=c.streak>=3; const d=crit?20:10; c.hp=Math.max(0,c.hp-d); sfxOk();
+    boss.classList.add("hit"); const s=document.createElement("div"); s.className="dmg"; s.textContent=(crit?"CRITICAL! ":"")+"-"+d; boss.parentNode.style.position="relative"; boss.parentNode.appendChild(s);
+    $("hp").style.width=(c.hp/c.max*100)+"%"; $("hpT").textContent=c.hp+"/"+c.max; $("cb").textContent=c.streak>=2?"🔥 Combo x"+c.streak:"";
+  } else {
+    c.streak=0; c.hearts--; sfxBad(); boss.classList.add("attack"); $("cb").textContent="";
+    document.querySelector(".hearts").textContent="❤️".repeat(c.hearts)+"🖤".repeat(3-c.hearts);
+    const rec={b:b.skill,q:(q.p?"":"")+strip(q.q==="Choose the correct order."?q.lines.join(" / "):q.q),a:strip(q.o[0])};
+    if(!S.mist.some(m=>m.q===rec.q)) S.mist.push(rec);
+  }
+  c.pos++; save();
+  $("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✔ Correct!":i<0?"⏰ Time’s up!":"✘ Not quite."}</b> ${q.ex}</div><p></p><button class="btn" id="bNext">${c.hp<=0?"🏆 Finish the boss":c.hearts<=0?"Continue":"Next ➜"}</button>`;
+  $("bNext").onclick=()=>{ if(c.hp<=0) win(); else if(c.hearts<=0) lose(); else battle(); };
+  if(ok && !(c.hp<=0)) {} 
+  setTimeout(()=>{const n=$("bNext"); if(n) n.scrollIntoView({behavior:"smooth",block:"center"})},150);
+}
+const strip=s=>String(s).replace(/<[^>]+>/g,"");
+function win(){
+  const c=S.cur, stars=c.hearts; S.res[S.bi]={stars,att:c.att}; S.bi++; S.cur=null; save();
+  beep(523,.1);setTimeout(()=>beep(659,.1),110);setTimeout(()=>beep(784,.25),220);
+  showOv(`<div class="big">🏆</div><h2>${BOSSES[S.bi-1].name} defeated!</h2><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><p class="sub">Hearts left: ${stars} · Attempt ${c.att}</p><button class="btn gold" id="ovB">${S.bi>=BOSSES.length?"See results":"Next boss ➜"}</button>`, ()=>map());
+}
+function lose(){
+  const att=S.cur.att; newFight(att);
+  showOv(`<div class="big">💀</div><h2>The boss won this time!</h2><p class="sub">Read the explanations carefully, then try again. The questions will be shuffled.</p><button class="btn gold" id="ovB">⚔️ Fight again</button>`, ()=>battle());
+}
+function showOv(h,fn){ $("ovc").innerHTML=h; $("ov").style.display="flex"; $("ovB").onclick=()=>{$("ov").style.display="none"; fn();}; }
+function victory(){
+  if(!S.done){S.done=true;S.t1=Date.now();save();}
+  const tot=S.res.reduce((a,r)=>a+r.stars,0);
+  const rank=tot>=13?"Legend 🏅":tot>=10?"Champion 🥇":tot>=7?"Warrior 🥈":"Brave Fighter 🥉";
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="big">👑</div><h1>Victory!</h1><div class="sub">${esc(S.name)} defeated all 5 bosses</div>
+  <div class="stars">${tot} / 15 ★</div><h2>${rank}</h2>
+  <table>${BOSSES.map((b,i)=>`<tr><td style="text-align:left">${b.emoji} ${b.skill}</td><td>${"★".repeat(S.res[i].stars)}${"☆".repeat(3-S.res[i].stars)}</td><td class="sub">${S.res[i].att} ${S.res[i].att>1?"tries":"try"}</td></tr>`).join("")}</table>
+  <p class="sub">Total time: ${fmt((S.t1-S.t0)/1000)} · ${new Date(S.t1).toLocaleString("en-GB")}</p>
+  <p style="font-weight:700">📸 Take a screenshot and send it to your teacher.</p></div>
+  <div class="card"><h2>Questions to review (${S.mist.length})</h2>${S.mist.length?S.mist.map(m=>`<div class="mis"><span class="sub">${m.b}</span><br>${esc(m.q)}<br>➜ <b>${esc(m.a)}</b></div>`).join(""):"<p>Perfect – no mistakes! 🎉</p>"}</div>
+  <button class="btn ghost" id="bAgain">Play again</button><div class="foot">© English Department · cô Phương</div>`;
+  $("bAgain").onclick=()=>{ if(confirm("Start a new game?")){ localStorage.removeItem(LS); S=null; start(); } };
+}
+const old=load(); if(old&&old.done){S=old;victory()} else start();
+})();
+</script></body></html>
