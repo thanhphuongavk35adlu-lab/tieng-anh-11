@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>English 11 – Who Wants to Be a Millionaire?</title>
+<style>
+:root{--bg:#070b2e;--card:#111846;--ink:#f4f6ff;--muted:#a9b0e0;--gold:#ffc83d;--ok:#22c55e;--bad:#ef4444;--line:#2f3a8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b3bb0 0%,#0b1040 45%,#05071f 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 28px #0008}
+h1{font-size:24px;margin:4px 0 6px;color:var(--gold)}h2{font-size:19px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f36;color:var(--ink);font-size:16px;margin:6px 0 12px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--gold);color:#241a00;font-size:17px;font-weight:800;cursor:pointer}
+.btn.ghost{background:#1d2668;color:var(--ink)}.btn:active{transform:scale(.98)}
+.rules{background:#0a0f36;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5;margin-bottom:12px}
+.rules ul{margin:6px 0 0;padding-left:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lv{font-weight:800;color:var(--gold)}
+.life{display:flex;gap:8px;margin:10px 0}
+.life button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--gold);background:#0a0f36;color:var(--gold);font-weight:800;font-size:14px;cursor:pointer}
+.life button:disabled{opacity:.3;border-color:#555;color:#888;text-decoration:line-through}
+.q{background:linear-gradient(#18207a,#0d1350);border:2px solid var(--gold);border-radius:16px;padding:16px;font-size:18px;line-height:1.5;text-align:center;margin:8px 0 12px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border-radius:30px;border:2px solid var(--line);background:#0d1350;color:var(--ink);font-size:16px;cursor:pointer}
+.opt b{color:var(--gold);min-width:22px}.opt.sel{background:#b8860b;border-color:var(--gold);color:#fff}.opt.sel b{color:#fff}
+.opt.ok{background:#14632f;border-color:var(--ok)}.opt.bad{background:#7a1a1a;border-color:var(--bad)}
+.opt.gone{visibility:hidden}.opt:disabled{cursor:default}
+.tbar{height:7px;background:#0a0f36;border-radius:7px;overflow:hidden}.tbar>i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
+.hint{background:#2a2350;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:15px;margin:8px 0}
+.fb{border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;line-height:1.5}.fb.ok{background:#0f3d22}.fb.bad{background:#3d1010}
+.ladder{list-style:none;margin:0;padding:0;font-size:13.5px}
+.ladder li{display:flex;justify-content:space-between;padding:4px 10px;border-radius:8px;color:var(--muted)}
+.ladder li.safe{color:#fff;font-weight:700}.ladder li.cur{background:var(--gold);color:#241a00;font-weight:800}.ladder li.done{color:#7fe3a1}
+details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:14px}
+.big{font-size:64px;text-align:center}.prize{font-size:38px;font-weight:900;color:var(--gold);text-align:center}
+.ml{font-size:14px;line-height:1.45;padding:8px 0;border-bottom:1px solid var(--line)}.ml b{color:#7fe3a1}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:10px 0}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const T = [[{"q": "Doctors say we should get at least eight hours of ____ every night.", "o": ["sleep", "sleepy", "asleep", "sleeping"], "h": "After “hours of” we need a noun.", "ex": "“hours of sleep” – sleep is a noun here. Sleepy and asleep are adjectives."}, {"q": "My grandparents ____ in the countryside when they were young.", "o": ["lived", "have lived", "live", "are living"], "h": "“When they were young” – is that now or in the past?", "ex": "“When they were young” is a finished time in the past → past simple: lived."}, {"q": "A ____ city uses technology to make life easier for its residents.", "o": ["smart", "bright", "quick", "wise"], "h": "Think of the name of Unit 3’s cities of the future.", "ex": "Collocation: a smart city (thành phố thông minh)."}, {"q": "Indonesia, Thailand and Viet Nam are all ____ of ASEAN.", "o": ["members", "leaders", "citizens", "visitors"], "h": "Countries that belong to an organisation are its …", "ex": "Countries that belong to ASEAN are its members (thành viên)."}, {"q": "Recycling plastic bottles helps to ____ waste.", "o": ["reduce", "produce", "increase", "create"], "h": "Recycling makes the amount of rubbish smaller.", "ex": "reduce waste = giảm rác thải. The other verbs mean make more."}, {"q": "Teenagers and their parents sometimes have different ____ about fashion and music.", "o": ["opinions", "opinionated", "opine", "opinion’s"], "h": "After “different” we need a plural noun.", "ex": "different + plural noun: different opinions (ý kiến khác nhau)."}, {"q": "Riding a bike to school is good for your ____ and for the environment.", "o": ["health", "healthy", "healthily", "heal"], "h": "After “your” we need a noun.", "ex": "After a possessive (your) we need a noun: health."}, {"q": "Global warming is making summers ____ than before.", "o": ["hotter", "hot", "hottest", "more hot"], "h": "Look at the word “than”.", "ex": "“than” → comparative. Hot is a short adjective → hotter (double t)."}], [{"q": "If you want to stay healthy, you should ____ junk food.", "o": ["avoid", "avoiding", "to avoid", "avoided"], "h": "What form of the verb comes after “should”?", "ex": "should + bare infinitive: should avoid."}, {"q": "I’m not used to ____ up so early.", "o": ["getting", "get", "got", "to get"], "h": "In “be used to”, “to” is a preposition.", "ex": "be used to + V-ing = quen với việc gì: used to getting up."}, {"q": "Many new buildings ____ with solar panels on their roofs.", "o": ["are designed", "design", "designing", "have designing"], "h": "Buildings can’t design themselves.", "ex": "The buildings receive the action → passive: are designed."}, {"q": "ASEAN countries work together ____ economic growth in the region.", "o": ["to promote", "promoting", "promote", "promoted"], "h": "Why do they work together? To show purpose, use …", "ex": "to + V shows purpose: work together to promote growth."}, {"q": "“Would you like to join our volunteer project this weekend?” – “____”", "o": ["I’d love to. What time does it start?", "Yes, I would like.", "No, I don’t like you.", "You’re welcome."], "h": "Choose a polite way to accept an invitation.", "ex": "“I’d love to” is the natural way to accept. “Yes, I would like” is incomplete; “You’re welcome” answers “Thank you”."}, {"q": "My parents let me ____ out with my friends at weekends.", "o": ["go", "to go", "going", "went"], "h": "let + somebody + …", "ex": "let + sb + bare infinitive: let me go."}, {"q": "The air in big cities is often polluted ____ heavy traffic.", "o": ["because of", "because", "although", "despite"], "h": "A noun phrase (heavy traffic) follows the gap, and it is the reason.", "ex": "Reason + noun phrase → because of. “Because” needs a clause (S + V)."}, {"q": "He is the person ____ helped me plant trees in the school garden.", "o": ["who", "which", "whose", "where"], "h": "The word before the gap is a person.", "ex": "For people, as the subject of “helped” → who."}], [{"q": "____ by many young people, the app helps users track their daily exercise.", "o": ["Used", "Using", "To use", "Use"], "h": "The app is used by people – active or passive?", "ex": "Passive meaning (the app is used by young people) → past participle clause: Used by …"}, {"q": "She regrets not ____ more time with her grandparents when she was a child.", "o": ["spending", "spend", "to spend", "spent"], "h": "regret + V-ing talks about something in the past.", "ex": "regret (not) + V-ing = hối tiếc vì (đã không) làm gì trong quá khứ."}, {"q": "The government is encouraging people ____ more renewable energy.", "o": ["to use", "using", "use", "used"], "h": "encourage + somebody + …", "ex": "encourage + sb + to V: encourage people to use."}, {"q": "Climate change has a serious ____ on farming in many coastal areas.", "o": ["impact", "impactful", "impacted", "impacting"], "h": "After “a serious” we need a noun; it goes with “on”.", "ex": "have an impact on sth = có tác động lên. Adjective “serious” + noun “impact”."}, {"q": "Having ____ the documentary about plastic pollution, we decided to stop using plastic bags.", "o": ["watched", "watching", "watch", "to watch"], "h": "Having + past participle …", "ex": "Perfect participle: Having + V3 (watched) – the watching happened before the decision."}, {"q": "My father objects ____ my staying out late.", "o": ["to", "for", "with", "about"], "h": "object + preposition + V-ing / noun.", "ex": "object to + noun / V-ing = phản đối."}, {"q": "Young people should ____ an active part in protecting the environment.", "o": ["take", "make", "do", "have"], "h": "Fixed phrase: … part in = participate.", "ex": "Collocation: take (an active) part in = tham gia (tích cực)."}, {"q": "“I think teenagers should be allowed to choose their own clothes.” – “____”", "o": ["I couldn’t agree more. It helps them express themselves.", "Yes, I disagree.", "Not at all.", "That’s very kind of you."], "h": "Which answer agrees and gives a reason?", "ex": "“I couldn’t agree more” = I totally agree. “Yes, I disagree” is contradictory; the others answer different situations."}]];
+(function(){
+const LS="e11_mil_v1", $=id=>document.getElementById(id), app=$("app");
+const PRIZE=["$100","$200","$300","$500","$1,000","$2,000","$4,000","$8,000","$16,000","$32,000","$64,000","$125,000","$250,000","$500,000","$1,000,000"];
+const SAFE=[4,9], TIME=[30,30,30,30,30,35,35,35,35,35,45,45,45,45,45];
+let S=null, timer=null, locked=false;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let AC=null; function beep(f,d,t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const tier=l=>l<5?0:l<10?1:2;
+
+function newGame(name){
+  const pools=T.map(t=>shuf(t.map((_,i)=>i)));
+  const seq=[]; for(let l=0;l<15;l++){ const t=tier(l); seq.push([t,pools[t].shift()]); }
+  S={name,t0:Date.now(),lv:0,seq,spare:pools,life:{fifty:true,ask:true,swap:true},cur:null,mist:[],end:null};
+  save(); play();
+}
+function start(){
+  const old=load();
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="big">💰</div><div class="sub">ENGLISH 11 · GLOBAL SUCCESS · UNITS 1–5</div><h1>Who Wants to Be a Millionaire?</h1></div>
+  <div class="card"><div class="rules"><b>Luật chơi</b><ul>
+  <li>Có <b>15 câu</b>, khó dần (câu 1–5 dễ, 6–10 trung bình, 11–15 khó). Trả lời đúng để leo lên mốc tiếp theo.</li>
+  <li><b>Mốc an toàn:</b> câu 5 ($1,000) và câu 10 ($32,000). Sai một câu thì dừng lại và nhận mốc an toàn gần nhất.</li>
+  <li>Em có <b>3 quyền trợ giúp</b>, mỗi quyền dùng 1 lần: <b>50:50</b> (bỏ 2 đáp án sai), <b>Ask cô Phương</b> (gợi ý của cô), <b>Swap</b> (đổi sang câu khác cùng mức độ).</li>
+  <li>Mỗi câu có đồng hồ đếm ngược. Hết giờ là thua.</li>
+  <li>Không chắc chắn thì có thể bấm <b>Walk away</b> để dừng và giữ số tiền đang có.</li>
+  <li>Kết thúc, em chụp màn hình kết quả gửi cô Phương.</li></ul></div>
+  ${old&&old.name&&!old.end?`<button class="btn" id="bCont">Continue as ${esc(old.name)}</button><p></p>`:""}
+  <input id="iName" placeholder="Your name" maxlength="40" value="${old&&old.name?esc(old.name):""}">
+  <button class="btn ${old&&old.name&&!old.end?"ghost":""}" id="bNew">${old&&old.name?"New game":"Let’s play!"}</button></div>`;
+  if($("bCont"))$("bCont").onclick=()=>{S=old;play()};
+  $("bNew").onclick=()=>{const n=$("iName").value.trim();if(!n){$("iName").focus();return} newGame(n)};
+}
+function ladder(){ return `<ul class="ladder">${PRIZE.map((p,i)=>({p,i})).reverse().map(({p,i})=>`<li class="${i===S.lv?"cur":i<S.lv?"done":""} ${SAFE.includes(i)?"safe":""}"><span>${i+1}${SAFE.includes(i)?" 🛡️":""}</span><span>${p}</span></li>`).join("")}</ul>` }
+function play(){
+  clearInterval(timer); locked=false;
+  if(S.end) return finish();
+  const [t,qi]=S.seq[S.lv], q=T[t][qi];
+  if(!S.cur||S.cur.key!==t+"-"+qi){ S.cur={key:t+"-"+qi,order:shuf([0,1,2,3]),gone:[],hint:false}; save(); }
+  const c=S.cur, L="ABCD";
+  app.innerHTML=`<div class="card"><div class="top"><span class="sub">${esc(S.name)}</span><span class="lv">Question ${S.lv+1} · ${PRIZE[S.lv]}</span></div>
+  <div class="life"><button id="lF" ${S.life.fifty?"":"disabled"}>50:50</button><button id="lA" ${S.life.ask?"":"disabled"}>📞 Ask cô</button><button id="lS" ${S.life.swap?"":"disabled"}>🔄 Swap</button></div>
+  <div class="tbar"><i id="tb" style="width:100%"></i></div><div class="sub" style="text-align:right;margin-top:2px">⏱ <span id="tt">${TIME[S.lv]}</span>s</div>
+  <div class="q">${esc(q.q)}</div>
+  <div id="opts">${c.order.map((k,i)=>`<button class="opt ${c.gone.includes(k)?"gone":""}" data-k="${k}"><b>${L[i]}:</b> ${esc(q.o[k])}</button>`).join("")}</div>
+  <div id="hint">${c.hint?`<div class="hint">📞 Cô Phương: “${esc(q.h)}”</div>`:""}</div><div id="fb"></div>
+  <p></p><button class="btn ghost" id="bWalk">🚶 Walk away with ${S.lv>0?PRIZE[S.lv-1]:"$0"}</button>
+  <details><summary>Prize ladder</summary>${ladder()}</details></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k,b));
+  $("lF").onclick=()=>{ if(locked||!S.life.fifty) return; S.life.fifty=false; const wr=shuf([1,2,3]).slice(0,2); c.gone=wr; save();
+    document.querySelectorAll(".opt").forEach(b=>{ if(wr.includes(+b.dataset.k)) b.classList.add("gone") }); $("lF").disabled=true; beep(500,.15); };
+  $("lA").onclick=()=>{ if(locked||!S.life.ask) return; S.life.ask=false; c.hint=true; save(); $("hint").innerHTML=`<div class="hint">📞 Cô Phương: “${esc(q.h)}”</div>`; $("lA").disabled=true; beep(500,.15); };
+  $("lS").onclick=()=>{ if(locked||!S.life.swap) return; const t2=tier(S.lv), nq=S.spare[t2].shift(); if(nq===undefined) return;
+    S.life.swap=false; S.seq[S.lv]=[t2,nq]; S.cur=null; save(); beep(500,.15); play(); };
+  $("bWalk").onclick=()=>{ if(locked) return; if(confirm("Walk away with "+(S.lv>0?PRIZE[S.lv-1]:"$0")+"?")){ S.end={type:"walk",prize:S.lv>0?PRIZE[S.lv-1]:"$0",lv:S.lv}; S.t1=Date.now(); save(); finish(); } };
+  let left=TIME[S.lv]; const tot=left;
+  timer=setInterval(()=>{ left-=.25; const tb=$("tb"); if(tb) tb.style.width=Math.max(0,left/tot*100)+"%"; const tt=$("tt"); if(tt) tt.textContent=Math.ceil(Math.max(0,left));
+    if(left<=0){ clearInterval(timer); choose(-1,null); } },250);
+}
+function safePrize(){ let p="$0"; SAFE.forEach(s=>{ if(S.lv>s) p=PRIZE[s] }); return p; }
+function choose(k,btn){
+  if(locked) return; locked=true; clearInterval(timer);
+  const [t,qi]=S.seq[S.lv], q=T[t][qi];
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true); $("bWalk").style.display="none";
+  if(btn) btn.classList.add("sel");
+  setTimeout(()=>{
+    const ok=k===0;
+    document.querySelectorAll(".opt").forEach(b=>{ const kk=+b.dataset.k; if(kk===0) b.classList.add("ok"); else if(kk===k) b.classList.add("bad"); });
+    if(ok){ beep(660,.1); setTimeout(()=>beep(880,.1),100); setTimeout(()=>beep(1100,.2),200); }
+    else { beep(150,.5,"sawtooth"); S.mist.push({q:q.q,a:q.o[0],ex:q.ex}); }
+    const last=S.lv===14;
+    let next;
+    if(ok){ S.lv++; S.cur=null; if(last){ S.end={type:"win",prize:PRIZE[14],lv:15}; S.t1=Date.now(); } next=last?"🏆 See your prize":"Next question ➜"; }
+    else { S.end={type:"lose",prize:safePrize(),lv:S.lv,timeout:k<0}; S.t1=Date.now(); next="See results"; }
+    save();
+    $("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✔ Correct!":k<0?"⏰ Time’s up!":"✘ Wrong answer."}</b> ${esc(q.ex)}</div><p></p><button class="btn" id="bN">${next}</button>`;
+    $("bN").onclick=()=>play(); setTimeout(()=>{const n=$("bN");if(n)n.scrollIntoView({behavior:"smooth",block:"center"})},120);
+  }, btn?900:0);
+}
+function finish(){
+  clearInterval(timer); const e=S.end, used=3-Object.values(S.life).filter(Boolean).length;
+  const head=e.type==="win"?"🏆 MILLIONAIRE!":e.type==="walk"?"🚶 You walked away":"Game over";
+  const secs=Math.round(((S.t1||Date.now())-S.t0)/1000);
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="big">${e.type==="win"?"🏆":e.type==="walk"?"💼":"💸"}</div><h1>${head}</h1><div class="sub">${esc(S.name)}</div>
+  <div class="prize">${e.prize}</div><p>Reached question <b>${Math.min(e.lv+1,15)}</b> of 15 · Correct answers: <b>${e.type==="win"?15:e.lv}</b></p>
+  <p class="sub">Lifelines used: ${used}/3 · Time: ${Math.floor(secs/60)}m ${secs%60}s · ${new Date(S.t1||Date.now()).toLocaleString("en-GB")}</p>
+  <p style="font-weight:700">📸 Take a screenshot and send it to your teacher.</p></div>
+  ${S.mist.length?`<div class="card"><h2>Review</h2>${S.mist.map(m=>`<div class="ml">${esc(m.q)}<br>➜ <b>${esc(m.a)}</b><br><span class="sub">${esc(m.ex)}</span></div>`).join("")}</div>`:""}
+  <button class="btn" id="bA">Play again (new questions)</button><div class="foot">© English Department · cô Phương</div>`;
+  $("bA").onclick=()=>{ const n=S.name; localStorage.removeItem(LS); newGame(n); };
+}
+const old=load(); if(old&&old.end){S=old;finish()} else start();
+})();
+</script></body></html>
