@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b2622);--ink:light-dark(#12302b,#eef7f3);--soft:light-dark(#e3f0ea,#16403a);--line:light-dark(#0f4c45,#8fc9b9);--green:#0f4c45;--sun:#ffc93c;--red:light-dark(#b3261e,#ff9c8f);--ok:light-dark(#0b6b4b,#7fe0b5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#12302b;--soft:#e3f0ea;--line:#0f4c45;--red:#b3261e;--ok:#0b6b4b;--green:#0f4c45;--sun:#ffc93c}
+@media (prefers-color-scheme:dark){:root{--bg:#0b2622;--ink:#eef7f3;--soft:#16403a;--line:#8fc9b9;--red:#ff9c8f;--ok:#7fe0b5}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;min-height:52px}
+button{-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;cursor:pointer;min-height:52px}
 button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 h1{font-size:38px;line-height:1.05;font-weight:800;margin:0}h2{font-size:25px;line-height:1.25;font-weight:800;margin:0}p{margin:0}
 main{max-width:620px;margin:auto;padding:16px 16px 40px;display:grid;gap:16px}
@@ -20,7 +20,7 @@ main{max-width:620px;margin:auto;padding:16px 16px 40px;display:grid;gap:16px}
 .note b{display:block}mark{background:var(--sun);color:#12302b;border-radius:4px;padding:0 3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body><noscript><div style="background:#ffc93c;color:#12302b;padding:20px 16px;font-size:18px;line-height:1.5"><b>Em đang xem trước file nên chưa bấm được.</b><br>Hãy mở bài bằng link này trong Safari hoặc Zalo:<br><a href="https://thanhphuongavk35adlu-lab.github.io/tieng-anh-11/unit6-getting-started.html" style="color:#0f4c45;font-weight:800;overflow-wrap:anywhere">https://thanhphuongavk35adlu-lab.github.io/tieng-anh-11/unit6-getting-started.html</a></div></noscript>
 <style>
 .hero{background:var(--green);color:#fff}.hero img{display:block;width:100%;height:min(44vh,360px);object-fit:cover;object-position:50% 70%}
 .hero div{max-width:620px;margin:auto;padding:20px 16px 24px}.hero p{margin-top:8px}
@@ -89,7 +89,7 @@ let S=fresh();
 try{const o=JSON.parse(localStorage.getItem('gs11u6l1'));if(o&&o.p)S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem('gs11u6l1',JSON.stringify(S))}catch(e){}};
 const miss=id=>{if(!S.miss.includes(id))S.miss.push(id);save()};
-let au;const say=n=>{if(au)au.pause();au=new Audio(SND[n]);au.play().catch(()=>{})};
+const BL={};let au;const say=n=>{if(au)au.pause();if(!BL[n]){const b=atob(SND[n].split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);BL[n]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}au=new Audio(BL[n]);au.play().catch(()=>{})};
 const show=h=>{stage.innerHTML=h;scrollTo(0,0)};
 const note=(t,b)=>`<div class="note" role="status"><b>${t}</b>${b}</div>`;
 const nextBtn=(f,t='Next')=>{stage.insertAdjacentHTML('beforeend',`<button class="big" id="next">${t}</button>`);$('next').onclick=f;$('next').scrollIntoView({block:'nearest',behavior:'smooth'})};
